@@ -23,7 +23,7 @@ OPENMAGE_CONSUMER_SECRET=your-consumer-secret
 ## Deploy on Vercel
 
 `vercel.json` holds the build and routing settings. `api/oauth/login.mjs` adds the consumer
-credentials on the server. Set the same three variables in the Vercel project settings;
-until then sign-in returns a "not configured" message.
+credentials on the server. Set the same three variables in the Vercel project settings.
+Until then it accepts the demo accounts listed in that file, which only open sample data.
 
 Never commit credentials or real personal data. Everything under `public/` is served to anyone.
