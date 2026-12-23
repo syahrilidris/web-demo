@@ -1,0 +1,158 @@
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <p class="text-sm text-gray-600 dark:text-gray-300">Manage your academic entries and subject grades.</p>
+  <button type="button" class="ao-btn-primary" (click)="add()"><ao-icon name="plus" class="!size-4.5" /> Add</button>
+</div>
+
+<ul class="mt-4 space-y-3">
+  @for (entry of entries(); track entry.id) {
+    <li class="rounded-2xl border border-gray-100 p-4 dark:border-white/10">
+      <div class="flex items-start gap-3.5">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/15"><ao-icon name="graduation" /></span>
+        <div class="min-w-0 flex-1">
+          <h3 class="font-semibold text-gray-900 dark:text-white">{{ entry.education_level || '-' }}</h3>
+          <p class="text-sm text-gray-700 dark:text-gray-300">{{ entry.institute_name || '-' }}</p>
+          <p class="text-sm text-gray-500">{{ entry.programme || '-' }}</p>
+          <p class="mt-1.5 flex flex-wrap gap-x-4 text-xs text-gray-500">
+            <span>{{ entry.start_year || '-' }} – {{ entry.end_year || '-' }}</span>
+            <span>CGPA: {{ entry.cgpa_value ? entry.cgpa_value + ' / ' + (entry.cgpa_scale || '-') : '-' }}</span>
+            <span>{{ entry.subjects.length }} {{ entry.subjects.length === 1 ? 'subject' : 'subjects' }}</span>
+          </p>
+        </div>
+        <div class="flex shrink-0 gap-1">
+          <button type="button" class="ao-btn-icon" [attr.aria-label]="'Edit ' + entry.education_level" (click)="edit(entry)"><ao-icon name="edit" /></button>
+          <button type="button" class="ao-btn-icon" [attr.aria-label]="'Remove ' + entry.education_level" (click)="deleting.set(entry)"><ao-icon name="trash" /></button>
+        </div>
+      </div>
+      @if (entry.certificates.length) {
+        <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-gray-100 pt-3 dark:border-white/10">
+          <span class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">Files</span>
+          @for (file of entry.certificates; track file) {
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700 dark:bg-white/10 dark:text-gray-300"><ao-icon name="file" class="!size-3.5" /> {{ file }}</span>
+          }
+        </div>
+      }
+    </li>
+  } @empty {
+    <li class="rounded-2xl border border-dashed border-gray-200 py-10 text-center text-sm text-gray-500 dark:border-white/10">No academic entries yet. Add your most recent qualification.</li>
+  }
+</ul>
+
+@if (draft(); as d) {
+  <app-modal [isOpen]="true" className="mx-4 max-w-3xl" (close)="draft.set(null)">
+    <form class="flex max-h-[88vh] flex-col" (submit)="save($event)" novalidate>
+      <header class="border-b border-gray-100 px-6 py-5 dark:border-white/10">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ d.id ? 'Edit academic entry' : 'Add academic entry' }}</h2>
+      </header>
+
+      <div class="grid gap-4 overflow-y-auto px-6 py-5 sm:grid-cols-2">
+        <div>
+          <label class="ao-label" for="ac-level">Education level <span class="text-error-500">*</span></label>
+          <select id="ac-level" class="ao-input w-full" [class.!border-error-400]="empty(d.education_level)" (change)="set('education_level', value($event))">
+            <option value="" [selected]="!d.education_level">Select</option>
+            @for (level of levels; track level) {
+              <option [value]="level" [selected]="d.education_level === level">{{ level }}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <label class="ao-label" for="ac-country">Country <span class="text-error-500">*</span></label>
+          <select id="ac-country" class="ao-input w-full" [class.!border-error-400]="empty(d.country_id)" (change)="set('country_id', value($event))">
+            <option value="" [selected]="!d.country_id">Select</option>
+            @for (country of countries; track country) {
+              <option [value]="country" [selected]="d.country_id === country">{{ country }}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <label class="ao-label" for="ac-name">Institute name <span class="text-error-500">*</span></label>
+          <input id="ac-name" class="ao-input w-full" [class.!border-error-400]="empty(d.institute_name)" [value]="d.institute_name" (input)="set('institute_name', value($event))" />
+        </div>
+        <div>
+          <label class="ao-label" for="ac-programme">Programme <span class="text-error-500">*</span></label>
+          <input id="ac-programme" class="ao-input w-full" [class.!border-error-400]="empty(d.programme)" [value]="d.programme" (input)="set('programme', value($event))" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="ao-label" for="ac-address">Institute address <span class="text-error-500">*</span></label>
+          <input id="ac-address" class="ao-input w-full" [class.!border-error-400]="empty(d.institute_address)" [value]="d.institute_address" (input)="set('institute_address', value($event))" />
+        </div>
+        <div>
+          <label class="ao-label" for="ac-email">Institute email</label>
+          <input id="ac-email" type="email" class="ao-input w-full" [value]="d.institute_email" (input)="set('institute_email', value($event))" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="ao-label" for="ac-start">Start year <span class="text-error-500">*</span></label>
+            <input id="ac-start" inputmode="numeric" maxlength="4" class="ao-input w-full" [class.!border-error-400]="empty(d.start_year)" [value]="d.start_year" (input)="set('start_year', value($event))" />
+          </div>
+          <div>
+            <label class="ao-label" for="ac-end">End year <span class="text-error-500">*</span></label>
+            <input id="ac-end" inputmode="numeric" maxlength="4" class="ao-input w-full" [class.!border-error-400]="empty(d.end_year)" [value]="d.end_year" (input)="set('end_year', value($event))" />
+          </div>
+        </div>
+        <div>
+          <label class="ao-label" for="ac-cgpa">CGPA</label>
+          <input id="ac-cgpa" class="ao-input w-full" [value]="d.cgpa_value" (input)="set('cgpa_value', value($event))" />
+        </div>
+        <div>
+          <label class="ao-label" for="ac-scale">CGPA scale</label>
+          <input id="ac-scale" class="ao-input w-full" [value]="d.cgpa_scale" (input)="set('cgpa_scale', value($event))" />
+        </div>
+
+        <fieldset class="sm:col-span-2">
+          <legend class="ao-label">Subjects and grades <span class="text-error-500">*</span></legend>
+          <div class="space-y-2">
+            @for (row of d.subjects; track $index; let i = $index) {
+              <div class="flex gap-2">
+                <input class="ao-input min-w-0 flex-[2]" placeholder="Subject" [attr.aria-label]="'Subject ' + (i + 1)" [class.!border-error-400]="empty(row.subject)" [value]="row.subject" (input)="setSubject(i, 'subject', value($event))" />
+                <input class="ao-input min-w-0 flex-1" placeholder="Grade" [attr.aria-label]="'Grade ' + (i + 1)" [class.!border-error-400]="empty(row.grade)" [value]="row.grade" (input)="setSubject(i, 'grade', value($event))" />
+                <button type="button" class="ao-btn-icon h-11 w-11" aria-label="Remove subject" [disabled]="d.subjects.length === 1" (click)="removeSubject(i)"><ao-icon name="trash" /></button>
+              </div>
+            }
+          </div>
+          <button type="button" class="mt-2 cursor-pointer text-sm font-semibold text-brand-600 hover:underline dark:text-brand-300" (click)="addSubject()">+ Add subject</button>
+        </fieldset>
+
+        <div class="sm:col-span-2">
+          <span class="ao-label">Certificates</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="ao-btn-outline cursor-pointer">
+              <ao-icon name="upload" class="!size-4.5" /> Upload file
+              <input type="file" class="sr-only" accept=".pdf,.jpg,.jpeg,.png" (change)="addCertificate($event)" />
+            </label>
+            @for (file of d.certificates; track file; let i = $index) {
+              <span class="inline-flex items-center gap-2 rounded-full bg-brand-50 py-1.5 pl-3 pr-1.5 text-xs font-medium text-brand-700 dark:bg-brand-500/15 dark:text-brand-200">
+                {{ file }}
+                <button type="button" class="flex size-5 cursor-pointer items-center justify-center rounded-full hover:bg-brand-100" [attr.aria-label]="'Remove ' + file" (click)="removeCertificate(i)"><ao-icon name="close" class="!size-3.5" /></button>
+              </span>
+            }
+          </div>
+          <p class="mt-1.5 text-xs text-gray-500">Allowed: .pdf, .jpg, .jpeg, .png</p>
+          @if (fileError()) {
+            <p class="mt-1 text-xs text-error-600" role="alert">{{ fileError() }}</p>
+          }
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-between gap-3 border-t border-gray-100 px-6 py-4 dark:border-white/10">
+        <span class="text-xs text-gray-500">* Required fields</span>
+        <div class="flex gap-3">
+          <button type="button" class="ao-btn-outline" (click)="draft.set(null)">Cancel</button>
+          <button type="submit" class="ao-btn-primary">Save entry</button>
+        </div>
+      </footer>
+    </form>
+  </app-modal>
+}
+
+@if (deleting(); as entry) {
+  <app-modal [isOpen]="true" className="mx-4 max-w-md p-6" (close)="deleting.set(null)">
+    <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Remove this entry?</h2>
+    <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">“{{ entry.education_level }} – {{ entry.institute_name }}” will be removed from your profile.</p>
+    <div class="mt-6 flex justify-end gap-3">
+      <button type="button" class="ao-btn-outline" (click)="deleting.set(null)">Cancel</button>
+      <button type="button" class="ao-btn-primary" (click)="confirmDelete()">Remove entry</button>
+    </div>
+  </app-modal>
+}
+
+<app-toast [message]="toast()" (dismissed)="toast.set('')" />

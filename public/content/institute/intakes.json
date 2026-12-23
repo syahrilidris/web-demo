@@ -1,0 +1,90 @@
+{
+  "courses": [
+    "Doctor Of Philosophy In Economics And Muamalat Administration",
+    "Doctor Of Philosophy (Communication)",
+    "Doctor Of Philosophy In Science And Technology",
+    "Doctor Of Philosophy In Syariah And Judiciary",
+    "Master Of Counselling",
+    "Master Of Science In Food Biotechnology",
+    "Bachelor Of Computer Science With Honours (Information Security And Assurance)",
+    "Bachelor Of Accounting With Honours",
+    "Bachelor Of Dental Surgery",
+    "Bachelor Of Laws With Honours"
+  ],
+  "batches": [
+    {
+      "id": 4,
+      "batch": "Postgraduate April 2027",
+      "courses": [
+        "Master Of Counselling",
+        "Master Of Science In Food Biotechnology"
+      ],
+      "description": "Intake for Master students",
+      "month": "April",
+      "open_date": "2026-11-01",
+      "close_date": "2027-02-15",
+      "offer_letter_quota": 40,
+      "active": true,
+      "created_at": "2026-10-14T10:20:00",
+      "updated_at": "2026-12-02T16:10:00",
+      "linked_applications": 0
+    },
+    {
+      "id": 3,
+      "batch": "Undergraduate 2027",
+      "courses": [
+        "Bachelor Of Computer Science With Honours (Information Security And Assurance)",
+        "Bachelor Of Accounting With Honours",
+        "Bachelor Of Dental Surgery",
+        "Bachelor Of Laws With Honours"
+      ],
+      "description": "Intake for Undergraduate students only",
+      "month": "September",
+      "open_date": "2026-12-01",
+      "close_date": "2027-04-30",
+      "offer_letter_quota": 60,
+      "active": true,
+      "created_at": "2026-09-30T09:05:00",
+      "updated_at": "2026-11-18T11:42:00",
+      "linked_applications": 0
+    },
+    {
+      "id": 2,
+      "batch": "PHD for 2026/2027",
+      "courses": [
+        "Doctor Of Philosophy In Economics And Muamalat Administration",
+        "Doctor Of Philosophy (Communication)",
+        "Doctor Of Philosophy In Science And Technology",
+        "Doctor Of Philosophy In Syariah And Judiciary"
+      ],
+      "description": "Intake for PHD students",
+      "month": "November",
+      "open_date": "2026-08-01",
+      "close_date": "2026-11-30",
+      "offer_letter_quota": 20,
+      "active": true,
+      "created_at": "2026-07-21T19:41:00",
+      "updated_at": "2026-10-09T20:15:00",
+      "linked_applications": 5
+    },
+    {
+      "id": 1,
+      "batch": "2026/2027",
+      "courses": [
+        "Bachelor Of Computer Science With Honours (Information Security And Assurance)",
+        "Bachelor Of Accounting With Honours",
+        "Bachelor Of Dental Surgery",
+        "Bachelor Of Laws With Honours"
+      ],
+      "description": "Intake for Undergraduate students only",
+      "month": "September",
+      "open_date": "2026-07-01",
+      "close_date": "2026-08-25",
+      "offer_letter_quota": 50,
+      "active": true,
+      "created_at": "2026-07-03T19:05:00",
+      "updated_at": "2026-08-28T12:30:00",
+      "linked_applications": 5
+    }
+  ]
+}

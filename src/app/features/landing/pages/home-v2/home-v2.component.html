@@ -1,0 +1,572 @@
+@if (state().loading) {
+  <p class="page-shell py-24 text-sm text-gray-500">Loading Demo.</p>
+} @else if (state().content; as c) {
+  <div #page class="overflow-x-clip font-jakarta bg-[#f7f4f1] text-gray-900 dark:bg-[#0b0d16] dark:text-white">
+
+    <!-- ============ HERO ============ -->
+    <section data-hero class="relative isolate overflow-hidden bg-white dark:bg-[#0b0d16]">
+      <!-- Animated background: drifting colour, dot grid and a live network -->
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <span class="aurora aurora-a absolute -top-32 -left-24 h-[36rem] w-[36rem] rounded-full bg-[#ff8fab]/55 blur-[90px] dark:bg-brand-600/35"></span>
+        <span class="aurora aurora-b absolute -top-40 right-[-8%] h-[34rem] w-[34rem] rounded-full bg-[#ffc46b]/65 blur-[90px] dark:bg-accent-500/20"></span>
+        <span class="aurora aurora-c absolute -bottom-52 left-[28%] h-[34rem] w-[34rem] rounded-full bg-[#9db8ff]/55 blur-[100px] dark:bg-[#4154d6]/25"></span>
+        <span class="hero-grid absolute inset-0"></span>
+        <canvas data-network class="absolute inset-0 h-full w-full"></canvas>
+      </div>
+
+      <div class="page-shell grid items-center gap-14 pt-12 pb-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:pt-16">
+        <div>
+          <p data-enter class="inline-flex items-center gap-2.5 rounded-full border border-brand-200 bg-white/80 px-4 py-2 text-xs font-bold tracking-[0.14em] text-brand-600 uppercase shadow-theme-xs backdrop-blur dark:border-white/15 dark:bg-white/10 dark:text-brand-200">
+            <span class="relative flex h-2 w-2" aria-hidden="true">
+              <span class="absolute inset-0 animate-ping rounded-full bg-accent-500 motion-reduce:animate-none"></span>
+              <span class="relative h-2 w-2 rounded-full bg-accent-500"></span>
+            </span>
+            Malaysia’s central admissions
+          </p>
+          <h1 class="mt-7 text-[2.6rem] leading-[1.08] font-extrabold tracking-[-0.04em] text-gray-900 sm:text-6xl lg:text-[3.5rem] xl:text-[4.25rem] 2xl:text-[5.25rem] dark:text-white">
+            @for (line of lines(c.hero.title); track $index) {
+              <span class="block">
+                @for (word of words(line); track $index) {
+                  <span class="relative -mb-[0.18em] inline-block pb-[0.18em] align-top">
+                    <span class="inline-block overflow-hidden pb-[0.12em] align-top">
+                      <span data-word-up class="inline-block" [class]="word.includes('Demo') ? 'headline-accent pr-1' : ''">{{ word }}</span>
+                    </span>
+                    @if (word.includes('Demo')) {
+                      <svg viewBox="0 0 200 14" preserveAspectRatio="none" class="absolute bottom-0 left-0 h-3 w-full text-accent-500" fill="none" aria-hidden="true">
+                        <path data-draw pathLength="1" d="M3 10C52 3 128 2 197 8" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+                      </svg>
+                    }
+                  </span>{{ ' ' }}
+                }
+              </span>
+            }
+          </h1>
+          <p data-enter class="mt-7 max-w-xl text-lg leading-8 text-gray-700 dark:text-gray-200">{{ c.hero.subtitle }}</p>
+          <div data-enter class="mt-9 flex flex-wrap items-center gap-3">
+            <div data-magnet class="inline-block">
+              <app-button [href]="c.hero.primaryAction.href" [label]="c.hero.primaryAction.label" />
+            </div>
+            <a [href]="c.hero.secondaryAction.href" (click)="jump($event, c.hero.secondaryAction.href)" class="group inline-flex items-center gap-3 rounded-lg bg-white/80 py-2 pr-2 pl-4 text-sm font-bold text-gray-900 ring-1 ring-gray-200 backdrop-blur transition hover:ring-brand-300 focus-visible:outline-2 focus-visible:outline-brand-500 dark:bg-white/10 dark:text-white dark:ring-white/20">
+              {{ c.hero.secondaryAction.label }}
+              <span class="flex h-8 w-8 items-center justify-center rounded-md bg-gray-900 text-white transition group-hover:translate-y-0.5 group-hover:bg-brand-500 dark:bg-white dark:text-gray-900" aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Slideshow with floating status cards -->
+        <div data-hero-art class="relative mx-auto w-full max-w-lg">
+          <span class="absolute inset-0 rotate-6 rounded-[2.5rem] bg-gradient-to-br from-accent-500 to-brand-500" aria-hidden="true"></span>
+          <div class="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] bg-gray-100 shadow-2xl ring-8 ring-white lg:aspect-[4/4.4] dark:ring-gray-900">
+            @for (image of heroImages(); track image.src; let i = $index) {
+              <img
+                [src]="image.src"
+                [alt]="slide() === i ? image.alt : ''"
+                [attr.aria-hidden]="slide() !== i"
+                [attr.fetchpriority]="i === 0 ? 'high' : null"
+                [attr.loading]="i === 0 ? null : 'lazy'"
+                class="absolute inset-0 h-full w-full object-cover brightness-110 transition-[opacity,scale] duration-[1200ms] ease-out motion-reduce:transition-none"
+                [class]="slide() === i ? 'scale-100 opacity-100' : 'scale-110 opacity-0'"
+              />
+            }
+          </div>
+
+          <div class="relative mx-auto -mt-6 flex w-[78%] items-center gap-2 rounded-full bg-white px-4 py-1.5 shadow-xl dark:bg-gray-900">
+            @for (image of heroImages(); track image.src; let i = $index) {
+              <button type="button" class="flex h-9 flex-1 cursor-pointer items-center" (click)="showSlide(i)" [attr.aria-label]="'Show slide ' + (i + 1)" [attr.aria-current]="slide() === i">
+                <span class="block h-1.5 w-full rounded-full transition-colors duration-300" [class]="slide() === i ? 'bg-brand-500' : 'bg-gray-200 dark:bg-white/20'"></span>
+              </button>
+            }
+            <button type="button" class="ml-1 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-gray-900 text-white transition hover:bg-brand-500 dark:bg-white dark:text-gray-900" (click)="togglePlay()" [attr.aria-label]="paused() ? 'Play slideshow' : 'Pause slideshow'">
+              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path [attr.d]="paused() ? 'M8 5v14l11-7z' : 'M7 5h3v14H7zM14 5h3v14h-3z'" /></svg>
+            </button>
+          </div>
+
+          <div data-depth="28" class="absolute top-8 -left-2 sm:-left-10" aria-hidden="true">
+            <div data-float class="flex items-center gap-3 rounded-2xl bg-white/95 p-3 pr-5 shadow-2xl backdrop-blur dark:bg-gray-900/95">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 text-lg font-bold text-white">✓</span>
+              <span>
+                <span class="block text-xs text-gray-500 dark:text-gray-400">Universiti Malaya</span>
+                <span class="block text-sm font-bold text-gray-900 dark:text-white">Offer received</span>
+              </span>
+            </div>
+          </div>
+          <div data-depth="44" class="absolute right-0 bottom-20 sm:-right-6" aria-hidden="true">
+            <div data-float class="flex items-center gap-3 rounded-2xl bg-white/95 p-3 pr-5 shadow-2xl backdrop-blur dark:bg-gray-900/95">
+              <span class="flex -space-x-2">
+                @for (code of ['UM', 'UKM', 'USM']; track code) {
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-brand-100 text-[9px] font-bold text-brand-700 dark:border-gray-900">{{ code }}</span>
+                }
+              </span>
+              <span class="text-sm font-bold text-gray-900 dark:text-white">Sent to 3 universities</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- University names, scrolling -->
+      <div class="marquee overflow-hidden border-y border-white/60 bg-white/55 py-4 backdrop-blur dark:border-white/10 dark:bg-white/5">
+        <div class="marquee-track flex w-max">
+          @for (copy of [0, 1]; track copy) {
+            <ul class="flex shrink-0 items-center" [attr.aria-hidden]="copy === 1 ? true : null">
+              @for (option of universities(); track option.value) {
+                <li class="flex items-center gap-8 pr-8 text-sm font-bold whitespace-nowrap text-gray-700 dark:text-gray-200">
+                  {{ option.label }}
+                  <span class="h-1.5 w-1.5 rotate-45 bg-accent-500" aria-hidden="true"></span>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </div>
+      <div class="h-10" aria-hidden="true"></div>
+    </section>
+
+    <!-- Search dock -->
+    <form id="search" data-rise class="page-shell relative z-10 -mt-8" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="rounded-3xl border border-white/70 bg-white p-5 shadow-2xl shadow-brand-950/10 sm:p-7 dark:border-white/10 dark:bg-gray-900">
+        <p class="text-lg font-semibold">{{ c.hero.search.title }}</p>
+        <div class="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end">
+          <app-input-field id="search-query" formControlName="query" type="search" [label]="c.hero.search.queryLabel" [placeholder]="c.hero.search.queryPlaceholder" autocomplete="off" />
+          @for (filter of c.hero.search.filters; track filter.id) {
+            <app-select [id]="'search-' + filter.id" [formControlName]="filter.id" [label]="filter.label" [placeholder]="filter.placeholder" [options]="filter.options" />
+          }
+          <app-button className="w-full lg:w-auto" type="submit" [label]="c.hero.search.submitLabel" />
+        </div>
+        @if (submitted()) {
+          <div class="mt-5 border-t border-gray-200 pt-4 dark:border-white/10" aria-live="polite">
+            <p class="text-sm text-gray-600 dark:text-gray-300">{{ c.hero.search.resultLead }}</p>
+            <dl class="mt-3 grid gap-4 text-sm sm:grid-cols-3">
+              <div>
+                <dt class="text-gray-600 dark:text-gray-300">{{ c.hero.search.queryLabel }}</dt>
+                <dd class="mt-1 font-medium">{{ form.controls.query.value.trim() || c.hero.search.queryPlaceholder }}</dd>
+              </div>
+              @for (filter of c.hero.search.filters; track filter.id) {
+                <div>
+                  <dt class="text-gray-600 dark:text-gray-300">{{ filter.label }}</dt>
+                  <dd class="mt-1 font-medium">{{ selectedLabel(filter) }}</dd>
+                </div>
+              }
+            </dl>
+          </div>
+        }
+      </div>
+    </form>
+
+    <!-- ============ BENEFITS: bento ============ -->
+    <section class="page-shell section-space">
+      <div data-rise class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="text-sm font-semibold tracking-[0.18em] text-brand-500 uppercase dark:text-brand-300">Why Demo</p>
+          <h2 class="mt-3 max-w-3xl text-4xl leading-[1.02] font-semibold tracking-[-0.04em] sm:text-6xl">{{ c.benefits.title }}</h2>
+        </div>
+        <span class="hidden h-px flex-1 bg-gradient-to-r from-brand-200 to-transparent lg:block dark:from-brand-500/40" aria-hidden="true"></span>
+      </div>
+
+      <div data-group class="mt-12 grid gap-5 md:grid-cols-6">
+        @for (item of c.benefits.items; track item.title; let i = $index) {
+          <article
+            data-item
+            (pointermove)="spot($event)"
+            class="bento group relative isolate flex flex-col overflow-hidden rounded-[2rem] border transition-[translate,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            [class]="benefitSpan[i % benefitSpan.length] + ' ' + benefitTone[i % benefitTone.length] + (i === 0 || i === 5 ? ' lg:flex-row' : '')"
+          >
+            <span class="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style="background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgb(247 159 45 / 0.22), transparent 70%)" aria-hidden="true"></span>
+
+            <!-- Illustration -->
+            <div class="relative flex items-center justify-center overflow-hidden" [class.h-52]="i !== 0" [class.py-6]="i === 0" [class]="i === 0 || i === 5 ? 'lg:order-2 lg:h-auto lg:min-h-72 lg:flex-1' : ''" aria-hidden="true">
+              @switch (i) {
+                @case (0) {
+                  <div class="w-full max-w-md space-y-2.5 px-5">
+                    @for (course of courses; track course[0]) {
+                      <div class="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-lg transition-transform duration-500 dark:bg-gray-900" [class]="$first ? 'ring-2 ring-brand-500 group-hover:-translate-x-3' : $index === 1 ? 'ml-3 opacity-90 group-hover:translate-x-1 sm:ml-6' : 'ml-6 opacity-75 group-hover:translate-x-3 sm:ml-12'">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold" [class]="$first ? 'bg-brand-500 text-white' : 'bg-gray-100 text-gray-500 dark:bg-white/10'">{{ $first ? '✓' : $index + 1 }}</span>
+                        <span class="min-w-0 flex-1">
+                          <span class="block text-[13px] leading-5 font-bold text-gray-900 dark:text-white">{{ course[0] }}</span>
+                          <span class="block text-xs text-gray-500 dark:text-gray-400">{{ course[1] }}</span>
+                          @if ($first) {
+                            <span class="pulse mt-1.5 inline-block rounded-full bg-accent-500 px-2.5 py-0.5 text-[10px] font-extrabold text-brand-950 uppercase">Best match</span>
+                          }
+                        </span>
+                      </div>
+                    }
+                  </div>
+                }
+                @case (1) {
+                  <div class="relative h-40 w-72">
+                    <svg viewBox="0 0 288 160" class="absolute inset-0 h-full w-full text-brand-400" fill="none">
+                      @for (y of [28, 80, 132]; track y) {
+                        <path class="flow" [attr.d]="'M76 80 C150 80 150 ' + y + ' 222 ' + y" stroke="currentColor" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
+                      }
+                    </svg>
+                    <span class="absolute top-1/2 left-2 flex h-20 w-16 -translate-y-1/2 flex-col justify-center gap-1.5 rounded-xl bg-white px-3 shadow-xl transition-transform duration-500 group-hover:-rotate-6 dark:bg-gray-900">
+                      <span class="h-4 w-4 rounded-full bg-brand-500"></span>
+                      <span class="h-1.5 rounded bg-gray-200 dark:bg-white/20"></span>
+                      <span class="h-1.5 rounded bg-gray-200 dark:bg-white/20"></span>
+                    </span>
+                    @for (code of ['UM', 'UKM', 'USM']; track code) {
+                      <span class="bob absolute right-2 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xs font-extrabold text-brand-600 shadow-lg dark:bg-gray-900 dark:text-brand-300" [style.top.px]="4 + $index * 52" [style.animation-delay.s]="$index * -0.9">{{ code }}</span>
+                    }
+                  </div>
+                }
+                @case (2) {
+                  <ol class="relative w-64 space-y-3">
+                    <span class="absolute top-4 bottom-4 left-[1.45rem] w-0.5 bg-gradient-to-b from-emerald-500 via-accent-500 to-gray-200 dark:to-white/10"></span>
+                    @for (row of trackingSteps; track row[0]) {
+                      <li class="relative flex items-center gap-3 rounded-2xl bg-white p-2.5 shadow-md transition-transform duration-500 group-hover:translate-x-2 dark:bg-gray-900" [style.transition-delay.ms]="$index * 80">
+                        <span class="relative flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white" [class]="row[2]">{{ row[1] }}</span>
+                        <span class="text-sm font-bold text-gray-900 dark:text-white">{{ row[0] }}</span>
+                        @if ($last) {
+                          <span class="ml-auto mr-1 flex h-2.5 w-2.5"><span class="pulse h-2.5 w-2.5 rounded-full bg-emerald-500"></span></span>
+                        }
+                      </li>
+                    }
+                  </ol>
+                }
+                @case (3) {
+                  <div class="relative flex h-40 w-full items-center justify-center">
+                    <svg viewBox="0 0 120 120" class="h-36 w-36 -rotate-90" fill="none">
+                      <circle cx="60" cy="60" r="50" stroke="rgb(255 255 255 / 0.4)" stroke-width="10" />
+                      <circle class="ring-fill" cx="60" cy="60" r="50" pathLength="100" stroke="#5f1426" stroke-width="10" stroke-linecap="round" stroke-dasharray="90 100" />
+                    </svg>
+                    <span class="absolute text-center text-brand-950">
+                      <span class="block text-3xl leading-none font-extrabold">90%</span>
+                      <span class="text-[10px] font-bold tracking-wide uppercase">complete</span>
+                    </span>
+                    @for (chip of profileChips; track chip[0]) {
+                      <span class="bob absolute rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-gray-900 shadow-lg" [class]="chip[1]" [style.animation-delay.s]="$index * -1.1">{{ chip[0] }}</span>
+                    }
+                  </div>
+                }
+                @case (4) {
+                  <img [src]="c.campus.image.src" alt="" class="absolute inset-3 h-[calc(100%-0.75rem)] w-[calc(100%-1.5rem)] rounded-3xl object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                  <span class="bob absolute right-8 bottom-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-500 text-white shadow-xl">
+                    <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"><path [attr.d]="benefitIcons[4]" /></svg>
+                  </span>
+                }
+                @default {
+                  <div class="w-full max-w-xl px-8">
+                    <div class="relative">
+                      <span class="absolute top-5 right-10 left-10 h-0.5 border-t-2 border-dashed border-white/30"></span>
+                      <span class="fly absolute -top-9 flex h-8 w-8 items-center justify-center rounded-full bg-accent-500 text-brand-950 shadow-lg">
+                        <svg viewBox="0 0 24 24" class="h-4 w-4 rotate-90" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z" /></svg>
+                      </span>
+                      <ol class="relative flex justify-between text-center">
+                        @for (stop of arrivalStops; track stop) {
+                          <li class="flex w-24 flex-col items-center gap-3">
+                            <span class="flex h-10 w-10 items-center justify-center rounded-full border-2 text-sm font-extrabold" [class]="$first ? 'border-emerald-400 bg-emerald-500 text-white' : 'border-white/40 bg-brand-900 text-white'">{{ $first ? '✓' : $index + 1 }}</span>
+                            <span class="text-xs font-bold text-white">{{ stop }}</span>
+                          </li>
+                        }
+                      </ol>
+                    </div>
+                  </div>
+                }
+              }
+            </div>
+
+            <!-- Copy -->
+            <div class="flex flex-col justify-end p-7 pt-3" [class]="i === 0 || i === 5 ? 'lg:order-1 lg:w-[42%] lg:pt-7' : 'flex-1'">
+              <span class="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl shadow-md" [class]="i === 3 || i === 5 ? 'bg-white text-brand-700' : 'bg-brand-500 text-white'" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="benefitIcons[i % benefitIcons.length]" /></svg>
+              </span>
+              <h3 class="text-2xl font-extrabold tracking-[-0.02em]">{{ item.title }}</h3>
+              <p class="mt-2 max-w-md text-base leading-7 opacity-85">{{ item.body }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- ============ PROFILE: sticky story ============ -->
+    <section [id]="c.profile.id" class="page-shell pb-20 lg:pb-28">
+      <div class="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div class="lg:sticky lg:top-24 lg:self-start">
+          <div data-rise>
+            <p class="text-sm font-semibold tracking-[0.18em] text-brand-500 uppercase dark:text-brand-300">Your profile</p>
+            <h2 class="mt-3 text-4xl leading-[1.02] font-semibold tracking-[-0.04em] whitespace-pre-line sm:text-6xl">{{ c.profile.title }}</h2>
+            <p class="mt-6 max-w-lg text-xl leading-8 font-semibold text-brand-700 dark:text-brand-200">{{ c.profile.lead }}</p>
+            <p class="mt-4 max-w-lg text-base leading-7 text-gray-600 dark:text-gray-300">{{ c.profile.body }}</p>
+          </div>
+
+          <!-- One profile to many universities -->
+          <div data-rise class="mt-8 flex max-w-lg flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-gray-200 bg-white p-4 dark:border-white/10 dark:bg-white/5">
+            <div>
+              <p class="text-sm font-semibold">1 profile</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Filled in once</p>
+            </div>
+            <span class="relative h-px min-w-12 flex-1 bg-gray-300 dark:bg-white/20" aria-hidden="true"><span data-packet class="absolute -top-1 left-0 h-2 w-2 rounded-full bg-accent-500"></span></span>
+            <div class="flex -space-x-2" aria-hidden="true">
+              @for (code of ['UM', 'UKM', 'USM', '+']; track code) {
+                <span class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white text-[10px] font-bold dark:border-gray-900" [class]="code === '+' ? 'bg-accent-500 text-brand-950' : 'bg-brand-100 text-brand-700'">{{ code }}</span>
+              }
+            </div>
+            <div class="w-full sm:w-auto sm:text-right">
+              <p class="text-sm font-semibold">Many universities</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400">No repeated forms</p>
+            </div>
+          </div>
+
+          <div data-rise class="mt-8 flex flex-wrap items-center gap-3">
+            <app-button [href]="c.profile.primaryAction.href" [label]="c.profile.primaryAction.label" />
+            <a [href]="c.profile.secondaryAction.href" (click)="jump($event, c.profile.secondaryAction.href)" class="rounded-lg px-4 py-3.5 text-sm font-semibold ring-1 ring-gray-300 transition ring-inset hover:bg-white dark:ring-white/20 dark:hover:bg-white/5">{{ c.profile.secondaryAction.label }}</a>
+          </div>
+        </div>
+
+        <div>
+          <div data-rise class="relative pb-16">
+            <div class="aspect-[4/3] overflow-hidden rounded-[2rem]">
+              <img data-parallax [src]="c.profile.image.src" [alt]="c.profile.image.alt" class="h-full w-full object-cover" loading="lazy" />
+            </div>
+            <div data-float class="absolute bottom-0 left-4 w-[min(320px,calc(100%-2rem))] rounded-2xl border border-gray-100 bg-white p-4 shadow-2xl dark:border-white/10 dark:bg-gray-900" aria-hidden="true">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-accent-500 text-sm font-bold text-white">AR</span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-sm font-semibold">Aisha Rahman</p>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">Application profile</p>
+                </div>
+                <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 uppercase dark:text-emerald-400">Ready</span>
+              </div>
+              <p class="mt-3 flex justify-between text-xs"><span class="text-gray-600 dark:text-gray-300">Profile complete</span><span class="font-semibold">90%</span></p>
+              <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-gray-100 dark:bg-white/10"><div data-bar class="h-full w-[90%] origin-left rounded-full bg-brand-500"></div></div>
+            </div>
+            <p class="absolute top-4 right-4 flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-gray-800 shadow-lg" aria-hidden="true">
+              <span class="flex h-5 w-5 items-center justify-center rounded-full bg-accent-500 text-[10px]">✓</span> Sent to 3 universities
+            </p>
+          </div>
+
+          <ul class="mt-6 border-t border-gray-300/70 dark:border-white/10">
+            @for (item of c.profile.capabilities; track item.title; let i = $index) {
+              <li data-capability [attr.data-index]="i" class="group flex items-center gap-5 border-b border-gray-300/70 py-6 transition-[padding] duration-300 hover:pl-3 motion-reduce:transition-none dark:border-white/10">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border text-sm font-bold transition-colors duration-500" [class]="i <= capability() ? 'border-brand-500 bg-brand-500 text-white' : 'border-gray-300 text-gray-600 dark:border-white/20 dark:text-gray-300'">{{ padded(i) }}</span>
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-2xl font-semibold tracking-[-0.02em]">{{ item.title }}</h3>
+                  <p class="mt-1 text-base text-gray-600 dark:text-gray-300">{{ item.body }}</p>
+                </div>
+                <span class="text-2xl text-accent-500 opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100" aria-hidden="true">→</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APPLY: journey ============ -->
+    <section [id]="c.apply.id" data-journey class="relative bg-brand-950 text-white">
+      <div class="journey-pin flex flex-col justify-center py-16 lg:py-20">
+        <div class="page-shell flex flex-wrap items-end justify-between gap-6">
+          <div data-rise>
+            <p class="text-sm font-semibold tracking-[0.18em] text-accent-500 uppercase">How it works</p>
+            <h2 class="mt-3 max-w-3xl text-3xl leading-[1.05] font-semibold tracking-[-0.035em] sm:text-5xl">{{ c.apply.title }}</h2>
+            <p class="mt-3 text-base text-white/75">{{ c.apply.note }}</p>
+          </div>
+          <div class="journey-nav hidden gap-2">
+            @for (step of c.apply.steps; track step.title; let i = $index) {
+              <button type="button" class="h-10 w-10 cursor-pointer rounded-full border text-xs font-bold transition" [class]="journeyStep() === i ? 'border-accent-500 bg-accent-500 text-brand-950' : 'border-white/25 text-white/80 hover:border-white'" (click)="goToStep(i)" [attr.aria-label]="step.title" [attr.aria-current]="journeyStep() === i ? 'step' : null">{{ padded(i) }}</button>
+            }
+          </div>
+        </div>
+
+        <div class="journey-progress page-shell mt-5 hidden" aria-hidden="true">
+          <div class="h-px bg-white/15"><div data-journey-bar class="h-px origin-left scale-x-0 bg-accent-500"></div></div>
+        </div>
+
+        <ol data-track class="journey-track page-shell mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          @for (step of c.apply.steps; track step.title; let i = $index) {
+            <li data-card class="journey-card flex flex-col rounded-3xl border p-5 transition-colors duration-500" [class]="journeyStep() === i ? 'border-accent-500/70 bg-white/10' : 'border-white/10 bg-white/5'">
+              <div class="flex items-center justify-between">
+                <span class="text-3xl leading-none font-extrabold text-accent-500">{{ padded(i) }}</span>
+                <span class="text-[11px] font-semibold tracking-[0.14em] text-white/60 uppercase">Application preview</span>
+              </div>
+              <h3 class="mt-3 text-xl font-semibold">{{ step.title }}</h3>
+              <p class="mt-1 text-sm leading-6 text-white/75">{{ step.body }}</p>
+
+              <div class="mt-4 flex-1 rounded-2xl bg-white p-4 text-sm text-gray-800 dark:bg-gray-900 dark:text-gray-100" aria-hidden="true">
+                @switch (i) {
+                  @case (0) {
+                    @for (field of accountFields; track field[0]) {
+                      <p class="mb-0.5 text-xs text-gray-500 dark:text-gray-400">{{ field[0] }}</p>
+                      <p class="mb-2 rounded-lg border border-gray-200 px-3 py-1 dark:border-white/10">{{ field[1] }}</p>
+                    }
+                    <p class="mt-3 rounded-lg bg-brand-500 py-2 text-center font-semibold text-white">Create profile</p>
+                  }
+                  @case (1) {
+                    <div class="flex gap-2"><p class="flex-1 rounded-lg border border-gray-200 px-3 py-1 dark:border-white/10">Computer Science</p><p class="rounded-lg bg-brand-500 px-3 py-1 font-semibold text-white">Search</p></div>
+                    <p class="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold"><span class="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700 dark:bg-brand-500/20 dark:text-brand-200">Bachelor</span><span class="rounded-full bg-gray-100 px-2.5 py-1 dark:bg-white/10">Kuala Lumpur</span><span class="rounded-full bg-gray-100 px-2.5 py-1 dark:bg-white/10">Full time</span></p>
+                    @for (course of courses; track course[0]) {
+                      <div class="mt-1.5 rounded-lg border px-2.5 py-1.5" [class]="$first ? 'border-brand-300 bg-brand-25 dark:bg-brand-500/10' : 'border-gray-200 dark:border-white/10'">
+                        <p class="text-[13px] font-semibold">{{ course[0] }}</p>
+                        <p class="flex justify-between text-xs text-gray-500 dark:text-gray-400">{{ course[1] }} @if ($first) { <span class="font-bold text-accent-600">Best match</span> }</p>
+                      </div>
+                    }
+                  }
+                  @case (2) {
+                    <div class="grid grid-cols-2 gap-2">
+                      <div class="rounded-lg border border-emerald-500/40 p-2.5"><p class="font-semibold">Transcript</p><p class="text-xs text-emerald-600">Uploaded</p></div>
+                      <div class="rounded-lg border border-dashed border-brand-300 p-2.5"><p class="font-semibold">Passport</p><p class="text-xs text-brand-500 dark:text-brand-300">Upload PDF or JPG</p></div>
+                    </div>
+                    <p class="mt-3 flex justify-between text-xs"><span>Eligibility check</span><span class="font-semibold text-accent-600">4 of 5 met</span></p>
+                    <div class="mt-1.5 h-2 rounded-full bg-gray-100 dark:bg-white/10"><div class="h-2 w-4/5 rounded-full bg-brand-500"></div></div>
+                    <ul class="mt-3 space-y-1 text-xs">
+                      <li class="text-emerald-600">✓ Minimum grades</li>
+                      <li class="text-emerald-600">✓ English proficiency</li>
+                      <li class="text-accent-600">• Passport copy pending</li>
+                    </ul>
+                  }
+                  @case (3) {
+                    <dl class="divide-y divide-gray-100 dark:divide-white/10">
+                      <div class="flex justify-between py-1.5"><dt>Universities selected</dt><dd class="font-semibold">3</dd></div>
+                      <div class="flex justify-between py-1.5"><dt>Profile complete</dt><dd class="font-semibold text-emerald-600">100%</dd></div>
+                      <div class="flex justify-between py-1.5"><dt>Demo fee</dt><dd class="font-semibold">RM 0</dd></div>
+                    </dl>
+                    <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">University application fees, if any, are shown at checkout.</p>
+                    <div class="mt-3 grid grid-cols-2 gap-2 text-center font-semibold"><p class="rounded-lg border border-gray-200 py-2 dark:border-white/15">Review</p><p class="rounded-lg bg-brand-500 py-2 text-white">Submit &amp; pay</p></div>
+                  }
+                  @case (4) {
+                    @for (row of decisions; track row[0]) {
+                      <div class="mb-2 flex items-center gap-2 rounded-lg border border-gray-200 p-2 dark:border-white/10">
+                        <span class="min-w-0 flex-1 truncate text-[13px] font-medium">{{ row[0] }}</span>
+                        <span class="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold" [class]="$first ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-accent-500/15 text-accent-600'">{{ row[1] }}</span>
+                      </div>
+                    }
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Updated live — no need to check each university's portal.</p>
+                  }
+                  @default {
+                    <div class="rounded-lg border border-brand-300 bg-brand-25 p-2.5 dark:bg-brand-500/10">
+                      <p class="text-[11px] font-semibold tracking-[0.12em] text-brand-500 uppercase dark:text-brand-300">Offer received</p>
+                      <p class="mt-1 text-[13px] font-semibold">Bachelor of Computer Science</p>
+                      <p class="text-xs text-gray-500 dark:text-gray-400">Universiti Malaya · Intake September</p>
+                      <div class="mt-2 grid grid-cols-2 gap-2 text-center text-xs font-semibold"><p class="rounded-lg border border-gray-200 bg-white py-1.5 dark:border-white/15 dark:bg-transparent">Decline</p><p class="rounded-lg bg-brand-500 py-1.5 text-white">Accept offer</p></div>
+                    </div>
+                    <p class="mt-3 text-xs font-semibold">Next steps</p>
+                    <div class="mt-2 grid grid-cols-3 gap-2 text-center text-[11px]">
+                      <div><div class="h-1.5 rounded-full bg-brand-500"></div><p class="mt-1">Offer accepted</p></div>
+                      <div><div class="h-1.5 rounded-full bg-accent-500"></div><p class="mt-1">Student pass</p></div>
+                      <div><div class="h-1.5 rounded-full bg-gray-200 dark:bg-white/10"></div><p class="mt-1">Arrival</p></div>
+                    </div>
+                  }
+                }
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="page-shell py-14 lg:py-20">
+      <dl data-group class="grid grid-cols-2 gap-y-10 lg:grid-cols-4">
+        @for (row of c.apply.status; track row.label) {
+          <div data-item class="flex flex-col-reverse justify-end border-l border-gray-300 pl-6 dark:border-white/15">
+            <dt class="mt-2 text-base text-gray-600 dark:text-gray-300">{{ row.label }}</dt>
+            <dd class="text-6xl leading-none font-semibold tracking-[-0.05em] text-brand-500 sm:text-7xl dark:text-brand-300">{{ row.value }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+
+    <!-- ============ CAMPUS ============ -->
+    <section data-campus class="relative isolate flex min-h-[80svh] items-end overflow-hidden bg-brand-950 text-white">
+      <img data-parallax [src]="c.campus.image.src" [alt]="c.campus.image.alt" class="absolute inset-0 -z-20 h-full w-full object-cover" loading="lazy" />
+      <span class="absolute inset-0 -z-10 bg-gradient-to-t from-brand-950 via-brand-950/55 to-brand-950/10" aria-hidden="true"></span>
+      <div data-rise class="page-shell pb-14 lg:pb-20">
+        <h2 class="max-w-4xl text-4xl leading-[1.02] font-semibold tracking-[-0.04em] sm:text-6xl xl:text-7xl">{{ c.campus.title }}</h2>
+        <a [href]="c.campus.action.href" (click)="jump($event, c.campus.action.href)" class="group mt-8 inline-flex items-center gap-3 rounded-full bg-white py-2 pr-2 pl-6 text-sm font-semibold text-gray-900">
+          {{ c.campus.action.label }}
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-white transition group-hover:rotate-45" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ AUDIENCES ============ -->
+    <section class="page-shell section-space">
+      <div data-group class="flex flex-col gap-4 lg:flex-row">
+        @for (audience of [c.audiences.students, c.audiences.institutions]; track audience.id; let i = $index) {
+          <article
+            data-item
+            [id]="audience.id"
+            (mouseenter)="openAudience.set(i)"
+            (focusin)="openAudience.set(i)"
+            class="relative isolate flex min-h-[420px] min-w-0 flex-col justify-end overflow-hidden rounded-[2rem] p-7 text-white transition-[flex-grow] duration-700 ease-out motion-reduce:transition-none lg:basis-0 lg:p-10"
+            [style.flex-grow]="openAudience() === i ? 1.6 : 1"
+          >
+            <img [src]="audiencePhotos[i]" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 motion-reduce:transition-none" [class.scale-105]="openAudience() === i" loading="lazy" />
+            <span class="absolute inset-0 -z-10 bg-gradient-to-t" [class]="i === 0 ? 'from-brand-950 via-brand-900/75 to-brand-900/15' : 'from-gray-950 via-gray-950/75 to-gray-950/15'" aria-hidden="true"></span>
+            <p class="text-sm font-semibold tracking-[0.18em] text-accent-500 uppercase">{{ i === 0 ? 'Students' : 'Institutions' }}</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{{ audience.title }}</h2>
+            <p class="mt-3 max-w-md text-base leading-7 text-white/85">{{ audience.body }}</p>
+            <div class="mt-6">
+              @if (audience.action.href.startsWith('#')) {
+                <a [href]="audience.action.href" (click)="jump($event, audience.action.href)" class="inline-flex rounded-lg bg-white px-5 py-3.5 text-sm font-semibold text-gray-900 transition hover:bg-gray-100">{{ audience.action.label }}</a>
+              } @else {
+                <app-button [href]="audience.action.href" [label]="audience.action.label" />
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- ============ OFFER ============ -->
+    <section class="page-shell pb-20 lg:pb-28">
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div data-rise class="relative aspect-[4/3] overflow-hidden rounded-[2rem] lg:col-span-7 lg:aspect-[16/11]">
+          <img data-parallax [src]="c.offer.image.src" [alt]="c.offer.image.alt" class="h-full w-full object-cover" loading="lazy" />
+        </div>
+        <div data-rise class="lg:col-span-5 lg:pl-6">
+          <h2 class="text-4xl leading-[1.04] font-semibold tracking-[-0.04em] sm:text-5xl">{{ c.offer.title }}</h2>
+          <p class="mt-5 text-lg leading-8 text-gray-600 dark:text-gray-300">{{ c.offer.body }}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            @for (store of c.offer.stores; track store.label) {
+              <a [href]="store.href" (click)="jump($event, store.href)" class="inline-flex items-center gap-3 rounded-xl bg-gray-900 px-5 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-800 dark:bg-white/10">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18h2" stroke-linecap="round" /></svg>
+                {{ store.label }}
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="page-shell pb-20 lg:pb-28">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div data-rise class="lg:col-span-4">
+          <p class="text-sm font-semibold tracking-[0.18em] text-brand-500 uppercase dark:text-brand-300">FAQ</p>
+          <h2 class="mt-3 text-4xl leading-[1.04] font-semibold tracking-[-0.04em] sm:text-5xl">{{ c.faq.title }}</h2>
+        </div>
+        <div data-group class="border-t border-gray-300 lg:col-span-8 dark:border-white/15">
+          @for (item of c.faq.items; track item.question; let i = $index) {
+            <div data-item class="border-b border-gray-300 dark:border-white/15">
+              <h3>
+                <button type="button" class="group flex w-full cursor-pointer items-center gap-5 py-6 text-left" [id]="'v2-faq-q-' + i" [attr.aria-expanded]="openFaq() === i" [attr.aria-controls]="'v2-faq-' + i" (click)="toggleFaq(i)">
+                  <span class="text-base font-extrabold text-accent-600">{{ padded(i) }}</span>
+                  <span class="flex-1 text-xl font-semibold transition-colors group-hover:text-brand-500 sm:text-2xl">{{ item.question }}</span>
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-xl transition duration-300" [class]="openFaq() === i ? 'rotate-45 border-brand-500 bg-brand-500 text-white' : 'border-gray-300 dark:border-white/20'" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div role="region" class="grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none" [class]="openFaq() === i ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'" [id]="'v2-faq-' + i" [attr.aria-labelledby]="'v2-faq-q-' + i" [attr.inert]="openFaq() === i ? null : ''">
+                <div class="overflow-hidden"><p class="max-w-2xl pb-6 pl-11 text-base leading-7 text-gray-600 dark:text-gray-300">{{ item.answer }}</p></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLOSING ============ -->
+    <section class="page-shell pb-16 lg:pb-24">
+      <div data-closing class="relative isolate overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand-700 via-brand-900 to-brand-950 px-6 py-16 text-center text-white sm:px-10 lg:py-24">
+        <span data-orb class="pointer-events-none absolute -top-32 right-0 -z-10 h-80 w-80 rounded-full bg-accent-500/35 blur-[90px]" aria-hidden="true"></span>
+        <span data-orb class="pointer-events-none absolute -bottom-32 left-0 -z-10 h-80 w-80 rounded-full bg-brand-500/50 blur-[90px]" aria-hidden="true"></span>
+        <h2 class="mx-auto max-w-4xl text-4xl leading-[1.04] font-semibold tracking-[-0.04em] sm:text-6xl">{{ c.closing.title }}</h2>
+        <p class="mx-auto mt-6 max-w-xl text-lg leading-8 text-white/85">{{ c.closing.body }}</p>
+        <div data-magnet class="mt-10 inline-block">
+          <app-button variant="light" [href]="c.closing.action.href" [label]="c.closing.action.label" />
+        </div>
+        <p class="mt-7 text-sm text-white/70">{{ c.closing.supportLabel }} · <span class="font-semibold text-accent-500">{{ c.closing.supportDetail }}</span></p>
+      </div>
+    </section>
+  </div>
+} @else {
+  <p class="page-shell py-24 text-sm text-gray-500">The page content could not be loaded.</p>
+}

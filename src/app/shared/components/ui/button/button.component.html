@@ -1,0 +1,46 @@
+@if (href && !disabled && isRoute) {
+  <a [routerLink]="href" [ngClass]="buttonClasses">
+    @if (startIcon) {
+      <span class="flex items-center" [innerHTML]="startIcon | safeHtml"></span>
+    }
+    @if (label) {
+      {{ label }}
+    }
+    <ng-content></ng-content>
+    @if (endIcon) {
+      <span class="flex items-center" [innerHTML]="endIcon | safeHtml"></span>
+    }
+  </a>
+} @else if (href && !disabled) {
+  <a
+    [href]="href"
+    [ngClass]="buttonClasses"
+    [attr.target]="isExternal ? '_blank' : null"
+    [attr.rel]="isExternal ? 'noopener noreferrer' : null"
+    (click)="onPlainClick($event)"
+  >
+    @if (startIcon) {
+      <span class="flex items-center" [innerHTML]="startIcon | safeHtml"></span>
+    }
+    @if (label) {
+      {{ label }}
+    }
+    <ng-content></ng-content>
+    @if (endIcon) {
+      <span class="flex items-center" [innerHTML]="endIcon | safeHtml"></span>
+    }
+  </a>
+} @else {
+  <button [type]="type" [ngClass]="buttonClasses" [disabled]="disabled" (click)="onClick($event)">
+    @if (startIcon) {
+      <span class="flex items-center" [innerHTML]="startIcon | safeHtml"></span>
+    }
+    @if (label) {
+      {{ label }}
+    }
+    <ng-content></ng-content>
+    @if (endIcon) {
+      <span class="flex items-center" [innerHTML]="endIcon | safeHtml"></span>
+    }
+  </button>
+}

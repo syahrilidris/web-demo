@@ -1,0 +1,64 @@
+[
+  {
+    "id": 1,
+    "student": "Amina Yusuf",
+    "course": "Bachelor Of Computer Science With Honours (Information Security And Assurance)",
+    "institution": "Universiti Sains Islam Malaysia (USIM)",
+    "unread": 2,
+    "messages": [
+      {
+        "from": "student",
+        "text": "Hello, may I know how much the fee is and how long this course will take?",
+        "sent_at": "2026-10-02T16:30:00"
+      },
+      {
+        "from": "institute",
+        "text": "Hello Amina, the programme runs for four years. We will send you the current fee schedule.",
+        "sent_at": "2026-10-02T17:26:00"
+      },
+      {
+        "from": "student",
+        "text": "Thank you. Is a hostel available for international students?",
+        "sent_at": "2026-12-15T09:10:00"
+      },
+      {
+        "from": "student",
+        "text": "Also, can I still apply for the September intake?",
+        "sent_at": "2026-12-15T09:12:00"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "student": "Li Wen",
+    "course": "Master Of Science In Food Biotechnology",
+    "institution": "Universiti Sains Islam Malaysia (USIM)",
+    "unread": 1,
+    "messages": [
+      {
+        "from": "student",
+        "text": "Is an IELTS score of 6.0 accepted for this programme?",
+        "sent_at": "2026-12-11T14:05:00"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "student": "Omar Haddad",
+    "course": "Doctor Of Philosophy (Communication)",
+    "institution": "Universiti Sains Islam Malaysia (USIM)",
+    "unread": 0,
+    "messages": [
+      {
+        "from": "student",
+        "text": "When does the next PHD intake open?",
+        "sent_at": "2026-11-20T10:00:00"
+      },
+      {
+        "from": "institute",
+        "text": "The next intake dates will be listed on the course page once confirmed.",
+        "sent_at": "2026-11-20T13:45:00"
+      }
+    ]
+  }
+]

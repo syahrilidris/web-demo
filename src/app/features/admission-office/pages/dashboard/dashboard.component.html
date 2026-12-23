@@ -1,0 +1,170 @@
+<div class="space-y-5">
+  <!-- Welcome -->
+  <ao-welcome-banner [badge]="(today | date: 'EEEE, d MMMM yyyy') ?? ''" [heading]="greeting + ', Admission Office'" statLabel="Pending decision" [statValue]="pending()">
+    @if (store.state() === 'ready') {
+      <strong class="font-semibold text-white">{{ pending() }} applications</strong> are waiting for a decision and <strong class="font-semibold text-white">{{ unread() }} messages</strong> are unread.
+    } @else {
+      Your applications, intakes and enquiries in one place.
+    }
+    <ng-container actions>
+      <a routerLink="/admission-office/applications" class="ao-btn bg-white text-brand-900 hover:bg-brand-50">
+        Review applications <ao-icon name="arrowRight" class="!size-4.5" />
+      </a>
+      <a routerLink="/admission-office/intakes" class="ao-btn border border-white/30 bg-white/10 text-white hover:bg-white/20">Manage intakes</a>
+    </ng-container>
+  </ao-welcome-banner>
+
+  <ao-state [state]="store.state()" (retry)="store.load()">
+    <div class="space-y-5">
+      <!-- Key numbers -->
+      <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Key numbers">
+        @for (tile of tiles(); track tile.label; let i = $index) {
+          <a
+            [aoReveal]="i + 1"
+            [routerLink]="tile.link"
+            class="ao-card group relative block overflow-hidden p-5 transition-[box-shadow,border-color] hover:border-brand-200 hover:shadow-theme-float"
+            (mousemove)="glow($event)"
+          >
+            <span class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style="background: radial-gradient(180px circle at var(--x) var(--y), rgb(187 38 72 / 0.09), transparent 70%)"></span>
+            <span class="flex items-start justify-between gap-3">
+              <span class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ tile.label }}</span>
+              <span class="flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-500 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 dark:bg-brand-500/15 dark:text-brand-300">
+                <ao-icon [name]="tile.icon" class="!size-5.5" />
+              </span>
+            </span>
+            <span [aoCountUp]="tile.value" class="mt-1 block text-4xl font-semibold tracking-tight text-gray-900 dark:text-white"></span>
+            <span class="mt-1 block text-xs text-gray-400">{{ tile.note }}</span>
+          </a>
+        }
+      </section>
+
+      <div class="grid gap-5 xl:grid-cols-5">
+        <!-- Applications by month -->
+        <section aoReveal="5" class="ao-card p-5 xl:col-span-3">
+          <h2 class="text-base font-semibold text-gray-900 dark:text-white">Applications received</h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Last 6 months</p>
+
+          <div class="mt-8 flex gap-3" aria-hidden="true">
+            <div class="flex h-56 flex-col justify-between text-right xl:h-80 text-xs text-gray-400">
+              @for (tick of monthly().ticks; track tick) {
+                <span class="h-0 -translate-y-2">{{ tick }}</span>
+              }
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="relative h-56 xl:h-80">
+                <div class="absolute inset-0 flex flex-col justify-between">
+                  @for (tick of monthly().ticks; track tick) {
+                    <span class="h-px bg-gray-100 dark:bg-white/10"></span>
+                  }
+                </div>
+                <div class="relative flex h-full items-end justify-around gap-2">
+                  @for (column of monthly().columns; track column.month.getTime(); let i = $index) {
+                    <div
+                      class="relative flex h-full flex-1 items-end justify-center"
+                      (mouseenter)="activeMonth.set(i)"
+                      (mouseleave)="activeMonth.set(null)"
+                    >
+                      <div class="relative w-full max-w-9" [style.height.%]="(column.count / monthly().max) * 100">
+                        <div aoGrow="y" [growOrder]="i" class="h-full rounded-t bg-gradient-to-t transition-all" [class]="activeMonth() === i ? 'from-brand-600 to-accent-500 dark:from-brand-500 dark:to-accent-500' : 'from-brand-700 to-brand-300 dark:from-brand-800 dark:to-brand-400'"></div>
+                        @if (activeMonth() === i) {
+                          <span class="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-gray-900 px-2.5 py-1.5 text-xs font-medium text-white shadow-theme-float">
+                            {{ column.month | date: 'MMM yyyy' }}: {{ column.count }}
+                          </span>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+              <div class="mt-2 flex justify-around gap-2 text-xs text-gray-500">
+                @for (column of monthly().columns; track column.month.getTime()) {
+                  <span class="flex-1 text-center">{{ column.month | date: 'MMM' }}</span>
+                }
+              </div>
+            </div>
+          </div>
+
+          <table class="sr-only">
+            <caption>Applications received per month</caption>
+            <tbody>
+              @for (column of monthly().columns; track column.month.getTime()) {
+                <tr><th scope="row">{{ column.month | date: 'MMMM yyyy' }}</th><td>{{ column.count }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Pipeline -->
+        <section aoReveal="6" class="ao-card p-5 xl:col-span-2">
+          <h2 class="text-base font-semibold text-gray-900 dark:text-white">Where applications stand</h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Count by current status</p>
+          <ul class="mt-5 space-y-3.5">
+            @for (row of pipeline(); track row.code; let i = $index) {
+              <li>
+                <div class="flex items-center justify-between gap-3 text-sm">
+                  <span class="flex items-center gap-2 truncate text-gray-600 dark:text-gray-300"><span class="size-2 shrink-0 rounded-full" [style.background-color]="statusColor[row.code]"></span>{{ row.label }}</span>
+                  <span class="font-semibold text-gray-900 dark:text-white">{{ row.count }}</span>
+                </div>
+                <div class="mt-1.5 h-2 rounded-full bg-gray-100 dark:bg-white/10">
+                  <div aoGrow="x" [growOrder]="i" class="h-full rounded-full" [style.background-color]="statusColor[row.code]" [style.width.%]="row.width"></div>
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <!-- Recent applications -->
+        <section aoReveal="7" class="ao-card overflow-hidden xl:col-span-3">
+          <div class="flex items-center justify-between gap-3 p-5">
+            <h2 class="text-base font-semibold text-gray-900 dark:text-white">Recent applications</h2>
+            <a routerLink="/admission-office/applications" class="text-sm font-semibold text-brand-600 hover:underline dark:text-brand-300">View all</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="ao-table min-w-[560px]">
+              <thead>
+                <tr><th>Applicant</th><th>Programme</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                @for (app of recent(); track app.increment_id) {
+                  <tr>
+                    <td class="whitespace-nowrap">
+                      <a [routerLink]="['/admission-office/applications', app.increment_id]" class="block font-semibold text-gray-900 hover:text-brand-600 dark:text-white">{{ fullName(app) }}</a>
+                      <span class="text-xs text-gray-400">{{ app.increment_id }} · {{ app.created_at | date: 'd MMM' }}</span>
+                    </td>
+                    <td><span class="line-clamp-2">{{ app.course }}</span></td>
+                    <td class="max-w-52"><ao-status [status]="app.status" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Open intakes -->
+        <section aoReveal="8" class="ao-card p-5 xl:col-span-2">
+          <h2 class="text-base font-semibold text-gray-900 dark:text-white">Open intakes</h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Applications against offer letter quota</p>
+          <ul class="mt-4 space-y-3">
+            @for (batch of openIntakes(); track batch.id; let i = $index) {
+              <li class="rounded-xl border border-gray-100 p-3.5 dark:border-white/10">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="truncate text-sm font-semibold text-gray-900 dark:text-white">{{ batch.batch }}</p>
+                    <p class="text-xs text-gray-500">{{ batch.courses.length }} courses · closes {{ batch.close_date | date: 'd MMM yyyy' }}</p>
+                  </div>
+                  <span class="shrink-0 rounded-full bg-accent-500/15 px-2.5 py-1 text-xs font-semibold text-gray-800 dark:text-accent-500">{{ batch.daysLeft }} days left</span>
+                </div>
+                <div class="mt-3 h-2 rounded-full bg-brand-50 dark:bg-white/10" role="meter" [attr.aria-valuenow]="batch.linked_applications" [attr.aria-valuemax]="batch.offer_letter_quota" [attr.aria-label]="batch.batch">
+                  <div aoGrow="x" [growOrder]="i" class="h-full rounded-full bg-brand-500 dark:bg-brand-400" [style.width.%]="batch.used"></div>
+                </div>
+                <p class="mt-1.5 text-xs text-gray-400">{{ batch.linked_applications }} of {{ batch.offer_letter_quota }}</p>
+              </li>
+            } @empty {
+              <li class="py-6 text-center text-sm text-gray-500">No intakes are open. <a routerLink="/admission-office/intakes" class="font-semibold text-brand-600">Create one</a></li>
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  </ao-state>
+</div>

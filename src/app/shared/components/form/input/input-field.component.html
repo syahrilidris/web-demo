@@ -1,0 +1,33 @@
+@if (label) {
+  <app-label [for]="id || ''">{{ label }}</app-label>
+}
+<div class="relative">
+  <input
+    [type]="type"
+    [id]="id"
+    [name]="name"
+    [placeholder]="placeholder"
+    [value]="value"
+    [min]="min"
+    [max]="max"
+    [step]="step"
+    [disabled]="disabled"
+    [attr.autocomplete]="autocomplete || null"
+    [ngClass]="inputClasses"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+  />
+
+  @if (hint) {
+    <p
+      class="mt-1.5 text-xs"
+      [ngClass]="{
+        'text-error-500': error,
+        'text-success-500': success,
+        'text-gray-500': !error && !success
+      }"
+    >
+      {{ hint }}
+    </p>
+  }
+</div>

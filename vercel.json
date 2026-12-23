@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "angular",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/ng-tailadmin/browser",
+  "rewrites": [
+    { "source": "/oauth/login", "destination": "/api/oauth/login" },
+    { "source": "/((?!api/|content/|images/).*)", "destination": "/index.html" }
+  ]
+}

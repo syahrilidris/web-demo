@@ -1,0 +1,85 @@
+@if (state().loading) {
+  <p class="page-shell py-24 text-base text-gray-500">Loading the page.</p>
+} @else if (state().content; as content) {
+  <div #page>
+  <app-page-banner [title]="content.hero.title" />
+
+  <section class="overflow-x-clip bg-[#f6f7fb] py-12 dark:bg-[#0b1020] lg:py-16">
+    <div class="page-shell">
+      <app-breadcrumbs data-enter class="mb-6" [items]="[{ label: 'Why Malaysia' }]" />
+
+      <app-page-intro data-enter [heading]="content.intro.title" [body]="content.intro.body">
+        <svg icon viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z" stroke-linejoin="round" />
+          <circle cx="12" cy="9.500" r="2.500" />
+        </svg>
+        <a
+          action
+          routerLink="/what-our-students-say"
+          class="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-brand-600 ring-1 ring-gray-200 transition ring-inset hover:bg-brand-50 hover:ring-brand-200 dark:bg-white/5 dark:text-brand-300 dark:ring-white/10"
+        >
+          What our students say
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </app-page-intro>
+
+      @if (content.reasons.length === 0) {
+        <p class="py-16 text-base text-gray-500">Nothing has been added here yet.</p>
+      } @else {
+        <!-- Jump links -->
+        <nav class="mt-6 flex flex-wrap gap-2.5" aria-label="Reasons">
+          @for (reason of content.reasons; track reason.id) {
+            <button
+              type="button"
+              data-chip
+              class="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 transition-colors hover:border-brand-500 hover:bg-brand-500 hover:text-white dark:border-white/10 dark:bg-white/5 dark:text-gray-200"
+              (click)="jumpTo(reason.id)"
+            >{{ reason.tag }}</button>
+          }
+        </nav>
+
+        <!-- Two cards per row -->
+        <ol class="mt-8 grid gap-6 md:grid-cols-2 lg:gap-8">
+          @for (reason of content.reasons; track reason.id; let i = $index) {
+            <li [id]="reason.id" data-card class="group flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-theme-float transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-theme-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:border-brand-300/60 dark:border-white/15 dark:bg-gray-dark">
+              <div data-media class="relative aspect-[16/9] overflow-hidden bg-brand-50 dark:bg-white/5 border-b-[3px] border-accent-500">
+                <div class="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                  <img data-photo [src]="reason.image" [alt]="reason.alt" (error)="useFallback($event, reason.id)" class="h-full w-full object-cover" width="1200" height="675" loading="lazy" />
+                </div>
+                <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-900/35 via-transparent to-transparent" aria-hidden="true"></span>
+                <span class="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold tracking-wide text-brand-600 uppercase shadow-theme-xs">{{ reason.tag }}</span>
+              </div>
+
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 data-line class="font-outfit text-xl font-semibold tracking-[-0.02em] text-gray-900 sm:text-2xl dark:text-white">{{ reason.title }}</h3>
+                <p data-line class="mt-2 text-base leading-7 text-gray-600 dark:text-gray-300">{{ reason.body }}</p>
+                <ul class="mt-auto space-y-2.5 pt-4">
+                  @for (point of reason.highlights; track point) {
+                    <li data-line class="flex items-start gap-3 text-sm font-medium text-gray-800 dark:text-gray-100">
+                      <span data-check class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-500/20 text-accent-600">
+                        <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="m5 12 5 5 9-10" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      </span>
+                      {{ point }}
+                    </li>
+                  }
+                </ul>
+              </div>
+            </li>
+          }
+        </ol>
+      }
+
+      <app-closing-strip
+        data-closing
+        class="mt-12"
+        [heading]="content.closing.title"
+        [body]="content.closing.body"
+        [label]="content.closing.action.label"
+        [href]="content.closing.action.href"
+      />
+    </div>
+  </section>
+  </div>
+} @else {
+  <p class="page-shell py-24 text-base text-gray-500">The page could not be loaded.</p>
+}

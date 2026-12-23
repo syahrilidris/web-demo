@@ -1,0 +1,57 @@
+<div class="space-y-5">
+  <ao-page-header heading="Download Requests" subtitle="Files you have requested from Search Applications.">
+    <a routerLink="/admission-office/download" class="ao-btn-outline">
+      <ao-icon name="plus" class="!size-4.5" />New request
+    </a>
+  </ao-page-header>
+
+  <div aoReveal="1" class="flex items-start gap-3 rounded-xl border border-accent-500/30 bg-accent-500/10 px-4 py-3 text-sm text-gray-700 dark:text-gray-200">
+    <ao-icon name="info" class="text-accent-600" />
+    <p>Downloaded files are retained for 5 days from the date of generation. Click the download icon to re-download an available file.</p>
+  </div>
+
+  <ao-state [state]="store.state()" (retry)="store.load()">
+    <section aoReveal="2" class="ao-card overflow-hidden">
+      <div class="flex flex-col gap-3 p-4 sm:flex-row">
+        <ao-search class="w-full sm:w-80" placeholder="Filter by download name" [value]="query()" (valueChange)="setQuery($event)" />
+        <input type="date" class="ao-input w-full sm:w-48" aria-label="Filter by date" [value]="date()" (input)="setDate($event)" />
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="ao-table min-w-[720px]">
+          <thead>
+            <tr>
+              <th>Download name</th>
+              <th>Downloaded on</th>
+              <th>Status</th>
+              <th class="text-right">Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of visible(); track item.id) {
+              <tr>
+                <td>
+                  <span class="flex items-center gap-3">
+                    <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-500 dark:bg-brand-500/15"><ao-icon name="file" class="!size-4.5" /></span>
+                    <span class="break-all font-medium text-gray-800 dark:text-gray-200">{{ item.name }}.{{ item.format.toLowerCase() }}</span>
+                  </span>
+                </td>
+                <td class="whitespace-nowrap">{{ item.requested_at | date: 'dd MMM yyyy HH:mm' }}</td>
+                <td><ao-status [label]="states[item.state].label" [tone]="states[item.state].tone" /></td>
+                <td class="text-right">
+                  <button type="button" class="ao-btn-icon" [attr.aria-label]="'Download ' + item.name" [disabled]="item.state !== 'ready'" (click)="save(item)">
+                    <ao-icon name="download" />
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="4" class="!py-12 text-center text-gray-500">No download requests found.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <ao-table-footer [total]="filtered().length" [page]="page()" [pageSize]="pageSize()" (pageChange)="page.set($event)" (pageSizeChange)="setPageSize($event)" />
+    </section>
+  </ao-state>
+</div>

@@ -1,0 +1,77 @@
+<div class="space-y-5">
+  <ao-page-header heading="Search Applications" subtitle="Find applications, select them and request a download.">
+    <select class="ao-input" aria-label="File format" (change)="setFormat($event)">
+      <option value="CSV">CSV</option>
+      <option value="ZIP">ZIP</option>
+    </select>
+    <button type="button" class="ao-btn-primary" [disabled]="selected().size === 0" (click)="download()">
+      <ao-icon name="download" class="!size-4.5" />
+      Download{{ selected().size ? ' (' + selected().size + ')' : '' }}
+    </button>
+  </ao-page-header>
+
+  @if (requested()) {
+    <div aoReveal class="flex items-center gap-3 rounded-xl border border-success-200 bg-success-50 px-4 py-3 text-sm text-success-700 dark:border-success-500/30 dark:bg-success-500/10 dark:text-success-400" role="status">
+      <ao-icon name="check" />
+      <p>Download requested. Follow its progress in <a routerLink="/admission-office/download/requests" class="font-semibold underline">Download Requests</a>.</p>
+    </div>
+  }
+
+  <ao-state [state]="store.state()" (retry)="store.load()">
+    <section aoReveal="1" class="ao-card overflow-hidden">
+      <div class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <ao-search class="w-full sm:w-80" placeholder="Search applications" [value]="query()" (valueChange)="setQuery($event)" />
+        <p class="text-sm text-gray-500 dark:text-gray-400">{{ filtered().length }} records</p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="ao-table min-w-[1250px]">
+          <thead>
+            <tr>
+              <th class="w-12"><input type="checkbox" class="size-4 accent-brand-500" aria-label="Select all on this page" [checked]="allVisibleSelected()" (change)="toggleAll()" /></th>
+              @for (column of columns; track column.key) {
+                <th>{{ column.label }}</th>
+              }
+              <th>Application status</th>
+            </tr>
+            <tr class="ao-filters">
+              <th></th>
+              @for (column of columns; track column.key) {
+                <th><input class="ao-input" placeholder="Filter…" [attr.aria-label]="'Filter by ' + column.label" (input)="setFilter(column.key, $event)" /></th>
+              }
+              <th>
+                <select class="ao-input" aria-label="Filter by status" (change)="setFilter('status', $event)">
+                  <option value="">All</option>
+                  @for (status of statuses; track status.code) {
+                    <option [value]="status.code">{{ status.label }}</option>
+                  }
+                </select>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (app of visible(); track app.increment_id) {
+              <tr>
+                <td><input type="checkbox" class="size-4 accent-brand-500" [attr.aria-label]="'Select ' + app.increment_id" [checked]="selected().has(app.increment_id)" (change)="toggle(app.increment_id)" /></td>
+                @for (column of columns; track column.key) {
+                  <td [class.min-w-64]="column.key === 'course'" [class.min-w-52]="column.key === 'intake'" [class.whitespace-nowrap]="column.key === 'name'">
+                    @if (column.key === 'increment_id') {
+                      <a [routerLink]="['/admission-office/applications', app.increment_id]" class="font-semibold text-brand-600 hover:underline dark:text-brand-300">{{ app.increment_id }}</a>
+                    } @else {
+                      {{ cell(app, column.key) }}
+                    }
+                  </td>
+                }
+                <td class="max-w-64"><ao-status [status]="app.status" /></td>
+              </tr>
+            } @empty {
+              <tr><td [attr.colspan]="columns.length + 2" class="!py-12 text-center text-gray-500">No applications match your filters.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <ao-table-footer [total]="filtered().length" [page]="page()" [pageSize]="pageSize()" (pageChange)="page.set($event)" (pageSizeChange)="setPageSize($event)" />
+    </section>
+  </ao-state>
+</div>

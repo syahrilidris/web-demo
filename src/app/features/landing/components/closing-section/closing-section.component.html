@@ -1,0 +1,33 @@
+<section class="page-shell pb-16 lg:pb-24" data-reveal>
+  <div class="closing-panel relative isolate overflow-hidden rounded-2xl shadow-theme-float" data-reveal-item>
+    <img
+      class="absolute inset-0 h-full w-full object-cover"
+      src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=80"
+      alt=""
+    />
+    <div class="absolute inset-0 bg-gradient-to-br from-gray-950/85 via-brand-900/80 to-brand-700/70" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-brand-500/20 to-accent-500/35" aria-hidden="true"></div>
+    <span class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent-500/30 blur-3xl" aria-hidden="true"></span>
+    <span class="pointer-events-none absolute -bottom-20 -left-12 h-64 w-64 rounded-full bg-brand-500/35 blur-3xl" aria-hidden="true"></span>
+
+    <div class="closing-panel-content relative grid items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[1.2fr_0.8fr] lg:px-14 lg:py-16">
+      <div>
+        <div class="mb-4 h-1 w-12 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" aria-hidden="true"></div>
+        <h2 class="max-w-xl font-outfit text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl">
+          {{ closing.title }}
+        </h2>
+        <p class="mt-5 max-w-lg text-base leading-7 text-white/80">
+          {{ closing.body }}
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-5 rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-md sm:p-8">
+        <p class="text-sm text-white/75">
+          {{ closing.supportLabel }}
+          <span class="mt-1 block font-semibold text-accent-500">{{ closing.supportDetail }}</span>
+        </p>
+        <app-button className="w-full" [href]="closing.action.href" [label]="closing.action.label" />
+      </div>
+    </div>
+  </div>
+</section>

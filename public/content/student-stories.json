@@ -1,0 +1,18 @@
+{
+  "hero": { "title": "WHAT OUR STUDENTS SAY" },
+  "intro": {
+    "title": "Watch stories from students around the world",
+    "body": "Hear from international students who chose to study in Malaysia, in their own words."
+  },
+  "stories": [
+    { "name": "Sample Student 1", "country": "Libya", "institution": "Limkokwing University of Creative Technology", "thumbnail": "", "video_url": "" },
+    { "name": "Sample Student 2", "country": "Nigeria", "institution": "Northern University of Malaysia (UUM)", "thumbnail": "", "video_url": "" },
+    { "name": "Sample Student 3", "country": "Kenya", "institution": "Limkokwing University of Creative Technology", "thumbnail": "", "video_url": "" },
+    { "name": "Sample Student 4", "country": "USA", "institution": "Limkokwing University of Creative Technology", "thumbnail": "", "video_url": "" },
+    { "name": "Sample Student 5", "country": "Algeria", "institution": "Limkokwing University of Creative Technology", "thumbnail": "", "video_url": "" },
+    { "name": "Sample Student 6", "country": "Mauritius", "institution": "Asia Pacific University", "thumbnail": "", "video_url": "" },
+    { "name": "Sample Student 7", "country": "Mali", "institution": "Asia Pacific University of Technology & Innovation (APU)", "thumbnail": "", "video_url": "" },
+    { "name": "Sample Student 8", "country": "Mauritania", "institution": "University of Kuala Lumpur (UniKL)", "thumbnail": "", "video_url": "" },
+    { "name": "Sample Student 9", "country": "Iran", "institution": "Limkokwing University of Creative Technology", "thumbnail": "", "video_url": "" }
+  ]
+}

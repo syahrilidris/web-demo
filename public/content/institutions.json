@@ -1,0 +1,251 @@
+{
+  "hero": { "title": "INSTITUTIONS" },
+  "intro": {
+    "title": "How Malaysia's public universities are classified",
+    "body": "Every Universiti Awam sits in one of four mission-based categories, set by MOHE according to research output, teaching focus, and specialisation."
+  },
+  "groups": [
+    {
+      "id": "research",
+      "title": "Research Universities",
+      "description": "Malaysia's top-tier research producers, entrusted with the largest share of national R&D grants and doctoral training.",
+      "icon": "flask",
+      "institutions": [
+        {
+          "id": "usm",
+          "title": "UNIVERSITI SAINS MALAYSIA (USM - MAIN CAMPUS)",
+          "acronym": "USM",
+          "logo": "images/institutions/research/universiti_sains_malaysia_2.png",
+          "alt": "USM - MAIN CAMPUS",
+          "campuses": [
+            { "label": "USM - MAIN CAMPUS", "subtitle": "GELUGOR · Pulau Pinang", "url": "" },
+            { "label": "USM - INSTITUTE OF POSTGRADUATE STUDIES", "subtitle": "KUALA LUMPUR · WP Kuala Lumpur", "url": "" },
+            { "label": "USM - HEALTH CAMPUS", "subtitle": "KOTA BHARU · Kelantan", "url": "" }
+          ]
+        },
+        {
+          "id": "ukm",
+          "title": "UNIVERSITI KEBANGSAAN MALAYSIA (UKM)",
+          "acronym": "UKM",
+          "logo": "images/institutions/research/universiti_kebangsaan_malaysia.png",
+          "alt": "UNIVERSITI KEBANGSAAN MALAYSIA",
+          "campuses": [
+            { "label": "UNIVERSITI KEBANGSAAN MALAYSIA", "subtitle": "BANGI · Selangor", "url": "" }
+          ]
+        },
+        {
+          "id": "um",
+          "title": "UNIVERSITI MALAYA (UM)",
+          "acronym": "UM",
+          "logo": "images/institutions/research/universiti_malaya_1.png",
+          "alt": "UNIVERSITY OF MALAYA",
+          "campuses": [
+            { "label": "UNIVERSITY OF MALAYA", "subtitle": "KUALA LUMPUR · WP Kuala Lumpur", "url": "" },
+            { "label": "UM - CENTRE FOR CONTINUING EDUCATION", "subtitle": "KUALA LUMPUR · WP Kuala Lumpur", "url": "" }
+          ]
+        },
+        {
+          "id": "upm",
+          "title": "UNIVERSITI PUTRA MALAYSIA (UPM)",
+          "acronym": "UPM",
+          "logo": "images/institutions/research/universiti_putra_malaysia_1.png",
+          "alt": "UPM - MAIN CAMPUS",
+          "campuses": [
+            { "label": "UPM - MAIN CAMPUS", "subtitle": "SERDANG · Selangor", "url": "" },
+            { "label": "UPM - BINTULU CAMPU", "subtitle": "BINTULU · Sarawak", "url": "" }
+          ]
+        },
+        {
+          "id": "utm",
+          "title": "UNIVERSITI TEKNOLOGI MALAYSIA (CAWANGAN KUALA LUMPUR)",
+          "acronym": "UTM",
+          "logo": "images/institutions/research/universiti_teknologi_malaysia_1_1.png",
+          "alt": "UTM - KUALA LUMPUR",
+          "campuses": [
+            { "label": "UTM - KUALA LUMPUR", "subtitle": "KUALA LUMPUR · WP Kuala Lumpur", "url": "" },
+            { "label": "UTM - JOHOR BAHRU", "subtitle": "SKUDAI · Johor", "url": "" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "focused",
+      "title": "Focused Universities",
+      "description": "Built around one strong discipline — education, maritime studies, or Islamic sciences — rather than a broad faculty spread.",
+      "icon": "target",
+      "institutions": [
+        {
+          "id": "umk",
+          "title": "UNIVERSITI MALAYSIA KELANTAN (UMK)",
+          "acronym": "UMK",
+          "logo": "images/institutions/focused/umk.png",
+          "alt": "UNIVERSITI MALAYSIA KELANTAN",
+          "campuses": [
+            { "label": "UNIVERSITI MALAYSIA KELANTAN", "subtitle": "KOTA BHARU · Kelantan", "url": "" }
+          ]
+        },
+        {
+          "id": "umt",
+          "title": "UNIVERSITI MALAYSIA TERENGGANU (UMT)",
+          "acronym": "UMT",
+          "logo": "images/institutions/focused/umt.png",
+          "alt": "UNIVERSITI MALAYSIA TERENGGANU",
+          "campuses": [
+            { "label": "UNIVERSITI MALAYSIA TERENGGANU", "subtitle": "KUALA TERENGGANU · Terengganu", "url": "" }
+          ]
+        },
+        {
+          "id": "upsi",
+          "title": "UNIVERSITI PENDIDIKAN SULTAN IDRIS (UPSI)",
+          "acronym": "UPSI",
+          "logo": "images/institutions/focused/upsi.png",
+          "alt": "UNIVERSITI PENDIDIKAN SULTAN IDRIS",
+          "campuses": [
+            { "label": "UNIVERSITI PENDIDIKAN SULTAN IDRIS", "subtitle": "TANJUNG MALIM · Perak", "url": "" }
+          ]
+        },
+        {
+          "id": "upnm",
+          "title": "UNIVERSITI PERTAHANAN NASIONAL MALAYSIA (UPNM)",
+          "acronym": "UPNM",
+          "logo": "images/institutions/focused/upnm.png",
+          "alt": "UNIVERSITI PERTAHANAN NASIONAL MALAYSIA",
+          "campuses": [
+            { "label": "UNIVERSITI PERTAHANAN NASIONAL MALAYSIA", "subtitle": "KUALA LUMPUR · WP Kuala Lumpur", "url": "" }
+          ]
+        },
+        {
+          "id": "uum",
+          "title": "UNIVERSITI UTARA MALAYSIA (UUM)",
+          "acronym": "UUM",
+          "logo": "images/institutions/focused/universiti_utara_malaysia_1.png",
+          "alt": "UNIVERSITI UTARA MALAYSIA",
+          "campuses": [
+            { "label": "UNIVERSITI UTARA MALAYSIA", "subtitle": "CHANGLOON · Kedah", "url": "" },
+            { "label": "UUM - KUALA LUMPUR", "subtitle": "KUALA LUMPUR · WP Kuala Lumpur", "url": "" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technical",
+      "title": "Technical Universities",
+      "description": "The TU4, oriented toward hands-on engineering, vocational, and applied-technology pathways for industry-ready graduates.",
+      "icon": "wrench",
+      "institutions": [
+        {
+          "id": "umpsa",
+          "title": "UNIVERSITI MALAYSIA PAHANG AL-SULTAN ABDULLAH",
+          "acronym": "UMP",
+          "logo": "images/institutions/technical/universiti-malaysia-pahang.png",
+          "alt": "UNIVERSITI MALAYSIA PAHANG AL-SULTAN ABDULLAH",
+          "campuses": [
+            { "label": "UNIVERSITI MALAYSIA PAHANG AL-SULTAN ABDULLAH", "subtitle": "KUANTAN · Pahang", "url": "" }
+          ]
+        },
+        {
+          "id": "unimap",
+          "title": "UNIVERSITI MALAYSIA PERLIS (UniMAP)",
+          "acronym": "UniMAP",
+          "logo": "images/institutions/technical/unimap.png",
+          "alt": "UNIVERSITI MALAYSIA PERLIS",
+          "campuses": [
+            { "label": "UNIVERSITI MALAYSIA PERLIS", "subtitle": "KANGAR · Perlis", "url": "" },
+            { "label": "UniMAP - KUALA LUMPUR", "subtitle": "CYBERJAYA · Selangor", "url": "" }
+          ]
+        },
+        {
+          "id": "utem",
+          "title": "UNIVERSITI TEKNIKAL MALAYSIA MELAKA (UTeM)",
+          "acronym": "UTeM",
+          "logo": "images/institutions/technical/universiti_teknikal_malaysia.png",
+          "alt": "UNIVERSITI TEKNIKAL MALAYSIA",
+          "campuses": [
+            { "label": "UNIVERSITI TEKNIKAL MALAYSIA", "subtitle": "DURIAN TUNGGAL · Melaka", "url": "" }
+          ]
+        },
+        {
+          "id": "uthm",
+          "title": "UNIVERSITI TUN HUSSEIN ONN MALAYSIA (UTHM)",
+          "acronym": "UTHM",
+          "logo": "images/institutions/technical/uthm.png",
+          "alt": "UNIVERSITI TUN HUSSEIN ONN MALAYSIA",
+          "campuses": [
+            { "label": "UNIVERSITI TUN HUSSEIN ONN MALAYSIA", "subtitle": "BATU PAHAT · Johor", "url": "" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comprehensive",
+      "title": "Comprehensive Universities",
+      "description": "Multi-faculty institutions offering a wide spread of programmes across science, arts, professional, and technical fields.",
+      "icon": "layers",
+      "institutions": [
+        {
+          "id": "uiam",
+          "title": "UNIVERSITI ISLAM ANTARABANGSA MALAYSIA (UIAM)",
+          "acronym": "UIAM",
+          "logo": "images/institutions/comprehensive/international-islamic-uni.png",
+          "alt": "UNIVERSITI ISLAM ANTARABANGSA MALAYSIA",
+          "campuses": [
+            { "label": "UNIVERSITI ISLAM ANTARABANGSA MALAYSIA", "subtitle": "GOMBAK · Selangor", "url": "" },
+            { "label": "UIAM - KAMPUS KUANTAN", "subtitle": "KUANTAN · Pahang", "url": "" },
+            { "label": "UIAM - KAMPUS PETALING JAYA", "subtitle": "Petaling Jaya · Selangor", "url": "" }
+          ]
+        },
+        {
+          "id": "ums",
+          "title": "UNIVERSITI MALAYSIA SABAH, KAMPUS ANTARABANGSA LABUAN",
+          "acronym": "UMS",
+          "logo": "images/institutions/comprehensive/universiti_malaysia_sabah_1.png",
+          "alt": "UNIVERSITI MALAYSIA SABAH",
+          "campuses": [
+            { "label": "UNIVERSITI MALAYSIA SABAH", "subtitle": "W.P LABUAN · WP Labuan", "url": "" }
+          ]
+        },
+        {
+          "id": "unimas",
+          "title": "UNIVERSITI MALAYSIA SARAWAK",
+          "acronym": "UNIMAS",
+          "logo": "images/institutions/comprehensive/unimas.png",
+          "alt": "UNIVERSITI MALAYSIA SARAWAK",
+          "campuses": [
+            { "label": "UNIVERSITI MALAYSIA SARAWAK", "subtitle": "KOTA SAMARAHAN · Sarawak", "url": "" }
+          ]
+        },
+        {
+          "id": "usim",
+          "title": "UNIVERSITI SAINS ISLAM MALAYSIA (USIM)",
+          "acronym": "USIM",
+          "logo": "images/institutions/comprehensive/universiti_sains_islam_malaysia.png",
+          "alt": "USIM",
+          "campuses": [
+            { "label": "UNIVERSITI SAINS ISLAM MALAYSIA (USIM)", "subtitle": "NILAI · Negeri Sembilan", "url": "" }
+          ]
+        },
+        {
+          "id": "unisza",
+          "title": "UNIVERSITI SULTAN ZAINAL ABIDIN (UNiSZA)",
+          "acronym": "UNISZA",
+          "logo": "images/institutions/comprehensive/unisza.png",
+          "alt": "UNIVERSITI SULTAN ZAINAL ABIDIN",
+          "campuses": [
+            { "label": "UNIVERSITI SULTAN ZAINAL ABIDIN", "subtitle": "KUALA TERENGGANU · Terengganu", "url": "" }
+          ]
+        },
+        {
+          "id": "uitm",
+          "title": "UNIVERSITI TEKNOLOGI MARA (UiTM)",
+          "acronym": "UiTM",
+          "logo": "images/institutions/comprehensive/uni-technology-mara.png",
+          "alt": "UiTM",
+          "campuses": [
+            { "label": "UNIVERSITI TEKNOLOGI MARA (UiTM)", "subtitle": "SHAH ALAM · Selangor", "url": "" },
+            { "label": "UiTM - SARAWAK", "subtitle": "KOTA SAMARAHAN · Sarawak", "url": "" }
+          ]
+        }
+      ]
+    }
+  ]
+}

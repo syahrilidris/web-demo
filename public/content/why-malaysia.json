@@ -1,0 +1,68 @@
+{
+  "hero": { "title": "WHY MALAYSIA" },
+  "intro": {
+    "title": "Explore the best of Malaysia's diversity",
+    "body": "Six reasons international students choose to live and study here."
+  },
+  "reasons": [
+    {
+      "id": "education",
+      "tag": "Education",
+      "title": "Affordable, high-quality education",
+      "body": "Malaysia is home to several internationally renowned university branch campuses. You can earn UK and Australian degrees at a competitive cost, and live comfortably as a student.",
+      "highlights": ["Tuition from about RM20,000 to RM50,000 a year", "Living costs of about RM1,100 a month"],
+      "image": "https://images.unsplash.com/photo-1758270704464-f980b03b9633?auto=format&fit=crop&w=1200&q=70",
+      "alt": "Students studying together in a lecture hall"
+    },
+    {
+      "id": "culture",
+      "tag": "Culture",
+      "title": "Cultural diversity",
+      "body": "People of different faiths live together in harmony, and a church, mosque and temple can share the same neighbourhood. Malaysians are used to welcoming other cultures.",
+      "highlights": ["A truly multicultural society", "Festivals to enjoy all year round"],
+      "image": "https://images.unsplash.com/photo-1682827949617-0992776af163?auto=format&fit=crop&w=1200&q=70",
+      "alt": "A temple hung with rows of yellow lanterns"
+    },
+    {
+      "id": "safety",
+      "tag": "Safety",
+      "title": "A safe environment",
+      "body": "Citizen security is a national commitment, and Malaysia consistently ranks among the more peaceful countries in the world.",
+      "highlights": ["Ranked 16th on the Global Peace Index", "3rd most peaceful country in East Asia"],
+      "image": "https://images.unsplash.com/photo-1761638499592-944faf6055ea?auto=format&fit=crop&w=1200&q=70",
+      "alt": "Two women taking a photo in KLCC Park beside the Petronas Twin Towers"
+    },
+    {
+      "id": "cities",
+      "tag": "City life",
+      "title": "Modern cities and infrastructure",
+      "body": "Malaysia has invested heavily in infrastructure since independence. Kuala Lumpur is known for the Petronas Twin Towers, while Putrajaya blends Western and Islamic architecture.",
+      "highlights": ["Well-connected public transport", "A modern, fast-growing capital"],
+      "image": "https://images.unsplash.com/photo-1577931683033-1059552104e0?auto=format&fit=crop&w=1200&q=70",
+      "alt": "The Petronas Twin Towers and Kuala Lumpur skyline at dusk"
+    },
+    {
+      "id": "food",
+      "tag": "Food",
+      "title": "A food paradise",
+      "body": "Malay, Chinese and Indian cooking come together here, and good food is everywhere and easy on a student budget.",
+      "highlights": ["Try nasi lemak, satay and roti canai", "Mee goreng and kangkung belacan too"],
+      "image": "https://images.unsplash.com/photo-1696385793103-71f51f6fd3b7?auto=format&fit=crop&w=1200&q=70",
+      "alt": "A plate of satay with rice cakes and peanut sauce"
+    },
+    {
+      "id": "nature",
+      "tag": "Nature",
+      "title": "Stunning places to visit",
+      "body": "Need a break from studying? Choose from rainforests, historical sites, shopping and island getaways.",
+      "highlights": ["Island escapes such as Sipadan and Pulau Gaya", "Kinabalu Park, a UNESCO World Heritage Site"],
+      "image": "https://images.unsplash.com/photo-1654180680389-4141e2912ef6?auto=format&fit=crop&w=1200&q=70",
+      "alt": "Green tropical islands in a turquoise sea"
+    }
+  ],
+  "closing": {
+    "title": "Ready to study in Malaysia?",
+    "body": "Browse courses from Malaysian institutions and apply to several of them with one profile.",
+    "action": { "label": "Browse courses", "href": "/courses/listing" }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "hero": {
+    "title": "About Us"
+  },
+  "intro": {
+    "eyebrow": "About Demo",
+    "title": "Welcome to Demo: a sample university application portal",
+    "body": [
+      "Demo is a sample online platform that shows how one system could help international students discover courses, apply to institutions, and track every step of their application journey.",
+      "Create one profile, submit one application, and reach multiple universities without repeating the same paperwork. After you accept an offer, you can continue into student pass processing."
+    ]
+  },
+  "behind": {
+    "title": "About this demo",
+    "items": [
+      {
+        "title": "Demonstration only",
+        "body": "This site is a design and technology demonstration. It is not an official service and does not process real applications."
+      },
+      {
+        "title": "Sample content",
+        "body": "Courses, applications and accounts shown here are sample data for illustration."
+      },
+      {
+        "title": "Connected for student visas",
+        "body": "The demo shows how a student could move from an accepted offer to student pass processing in one connected flow."
+      }
+    ]
+  },
+  "stats": [
+    {
+      "value": "1",
+      "label": "centralised application form"
+    },
+    {
+      "value": "5",
+      "label": "institutions with a single submission"
+    },
+    {
+      "value": "Live",
+      "label": "instant updates on your application status"
+    },
+    {
+      "value": "Visa",
+      "label": "integrated processing step"
+    }
+  ],
+  "vision": {
+    "title": "Our vision",
+    "quote": "We envision a future where every international student has seamless access to a multitude of courses offered by top-notch institutions, all within a unified, user-friendly online environment."
+  },
+  "apart": {
+    "eyebrow": "Why Demo",
+    "title": "What sets us apart",
+    "items": [
+      {
+        "title": "One application, multiple opportunities",
+        "body": "Simplify your process with a single submission that can reach multiple participating institutions."
+      },
+      {
+        "title": "Clear and consistent",
+        "body": "Every application follows the same steps, so students and institutions always know what comes next."
+      },
+      {
+        "title": "Explore your ideal courses with ease",
+        "body": "Search by study field, programme level, and institution to find courses that match your goals."
+      },
+      {
+        "title": "Real-time application tracking",
+        "body": "Follow every decision as it happens, with clear status updates across your applications."
+      },
+      {
+        "title": "Integrated student visa processing",
+        "body": "After accepting an offer, continue into student pass processing without starting from scratch."
+      }
+    ]
+  },
+  "closing": {
+    "title": "Join us in shaping your educational future",
+    "body": "Whether you are beginning your search or ready to apply, Demo is here to guide you from first profile to accepted offer.",
+    "supportLabel": "Need help?",
+    "email": "hello@example.com",
+    "action": { "label": "Create your profile", "href": "/signup" }
+  }
+}

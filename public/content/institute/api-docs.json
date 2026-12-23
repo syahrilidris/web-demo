@@ -1,0 +1,75 @@
+{
+  "consumer_key": "mock-ck-7f3a91c24be8d05a6c9a9",
+  "consumer_secret": "mock-cs-2d8e64b1a9f07c35e099",
+  "groups": [
+    {
+      "name": "Tokens",
+      "endpoints": [
+        {
+          "id": "token",
+          "method": "POST",
+          "path": "/oauth/token",
+          "title": "Get a bearer token",
+          "description": "Exchange the consumer key and secret for a short-lived bearer token.",
+          "request": "{\n  \"consumer_key\": \"<CONSUMER_KEY>\",\n  \"consumer_secret\": \"<CONSUMER_SECRET>\"\n}",
+          "response": "{\n  \"status\": 200,\n  \"message\": \"OK\",\n  \"data\": { \"token\": \"<BEARER_TOKEN>\", \"expires_in\": 3600 }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Domain",
+      "endpoints": [
+        {
+          "id": "list",
+          "method": "GET",
+          "path": "/applications",
+          "title": "List applications ready for review",
+          "description": "Applications from status c_ihe_ready onward.",
+          "request": "",
+          "response": "{\n  \"status\": 200,\n  \"message\": \"OK\",\n  \"data\": [ { \"increment_id\": \"C00000001\", \"status\": \"c_ihe_ready\" } ]\n}"
+        },
+        {
+          "id": "receive",
+          "method": "GET",
+          "path": "/receiveApplicationData/{application_id}",
+          "title": "Download full application data",
+          "description": "Everything the institution needs to review one application.",
+          "request": "",
+          "response": "{\n  \"status\": 200,\n  \"message\": \"OK\",\n  \"data\": { \"increment_id\": \"C00000001\", \"td_no\": \"A0000000\" }\n}"
+        },
+        {
+          "id": "decision",
+          "method": "POST",
+          "path": "/offerDecision/{application_id}",
+          "title": "Submit an offer decision",
+          "description": "Record the institution's decision on an application.",
+          "request": "{\n  \"status\": \"c_ihe_offer_issued\",\n  \"comment\": \"Offer approved\"\n}",
+          "response": "{\n  \"status\": 200,\n  \"message\": \"Decision recorded\",\n  \"data\": null\n}"
+        },
+        {
+          "id": "status",
+          "method": "GET",
+          "path": "/offerStatus/{application_id}",
+          "title": "Check offer status",
+          "description": "Returns whether the student has accepted the offer.",
+          "request": "",
+          "response": "{\n  \"status\": 200,\n  \"message\": \"OK\",\n  \"data\": { \"status\": \"c_pending_offer_acceptance\" }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Files",
+      "endpoints": [
+        {
+          "id": "offer-letter",
+          "method": "POST",
+          "path": "/offerLetterUrl/{application_id}",
+          "title": "Post an offer letter URL",
+          "description": "Attach an offer letter hosted by the institution, with its expiry date.",
+          "request": "{\n  \"url\": \"https://example.edu.my/offers/C00000001.pdf\",\n  \"expires_at\": \"2027-01-31\"\n}",
+          "response": "{\n  \"status\": 200,\n  \"message\": \"Offer letter saved\",\n  \"data\": null\n}"
+        }
+      ]
+    }
+  ]
+}

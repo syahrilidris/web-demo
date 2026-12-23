@@ -1,0 +1,23 @@
+[
+  {
+    "id": 2,
+    "name": "Doctor_Of_Philosophy_In_Science_And_Technology-C00000010",
+    "requested_at": "2026-12-14T12:29:00",
+    "state": "ready",
+    "format": "CSV",
+    "application_ids": [
+      "C00000010"
+    ]
+  },
+  {
+    "id": 1,
+    "name": "Master_Of_Science_In_Food_Biotechnology-C00000011-and_1_more",
+    "requested_at": "2026-12-02T09:12:00",
+    "state": "expired",
+    "format": "ZIP",
+    "application_ids": [
+      "C00000011",
+      "C00000003"
+    ]
+  }
+]

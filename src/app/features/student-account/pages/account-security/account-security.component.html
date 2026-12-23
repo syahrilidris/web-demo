@@ -1,0 +1,88 @@
+<div class="space-y-5">
+  <ao-page-header heading="Account information" subtitle="Update your name, email or password." />
+
+  <ao-state [state]="store.state()" (retry)="store.load()">
+    <form aoReveal class="ao-card overflow-hidden" (submit)="save($event)" novalidate>
+      <section class="p-5 sm:p-6">
+        <h2 class="text-base font-semibold text-gray-900 dark:text-white">Personal details</h2>
+        <p class="text-xs text-gray-500">Use letters A–Z and numbers 0–9 only.</p>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="ao-label" for="sec-first">First name <span class="text-error-500">*</span></label>
+            <input id="sec-first" class="ao-input w-full" [class.!border-error-400]="nameInvalid(firstname())" [value]="firstname()" (input)="firstname.set(value($event))" />
+          </div>
+          <div>
+            <label class="ao-label" for="sec-last">Last name <span class="text-error-500">*</span></label>
+            <input id="sec-last" class="ao-input w-full" [class.!border-error-400]="nameInvalid(lastname())" [value]="lastname()" (input)="lastname.set(value($event))" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="ao-label" for="sec-email">Email address <span class="text-error-500">*</span></label>
+            <input id="sec-email" type="email" class="ao-input w-full" [class.!border-error-400]="emailInvalid()" [value]="email()" (input)="email.set(value($event))" />
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-gray-100 p-5 dark:border-white/10 sm:p-6">
+        <h2 class="text-base font-semibold text-gray-900 dark:text-white">Password</h2>
+        <p class="text-xs text-gray-500">Confirm your current password to save any change.</p>
+
+        <div class="mt-4">
+          <label class="ao-label" for="sec-current">Current password <span class="text-error-500">*</span></label>
+          <div class="relative">
+            <input id="sec-current" [type]="showCurrent() ? 'text' : 'password'" autocomplete="current-password" class="ao-input w-full pr-12" [value]="current()" (input)="current.set(value($event))" />
+            <button type="button" class="ao-btn-icon absolute right-1.5 top-1/2 -translate-y-1/2" [attr.aria-label]="showCurrent() ? 'Hide password' : 'Show password'" (click)="showCurrent.set(!showCurrent())">
+              <ao-icon [name]="showCurrent() ? 'eyeOff' : 'eye'" />
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center gap-3">
+          <button
+            type="button"
+            role="switch"
+            class="relative h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors"
+            [class]="changePassword() ? 'bg-brand-500' : 'bg-gray-300 dark:bg-white/20'"
+            [attr.aria-checked]="changePassword()"
+            aria-labelledby="sec-change-label"
+            (click)="changePassword.set(!changePassword())"
+          >
+            <span class="absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow transition-transform" [class.translate-x-5]="changePassword()"></span>
+          </button>
+          <span id="sec-change-label">
+            <span class="block text-sm font-semibold text-gray-900 dark:text-white">Change password</span>
+            <span class="block text-xs text-gray-500">Set a new password for your account</span>
+          </span>
+        </div>
+
+        @if (changePassword()) {
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="ao-label" for="sec-new">New password</label>
+              <div class="relative">
+                <input id="sec-new" [type]="showNext() ? 'text' : 'password'" autocomplete="new-password" class="ao-input w-full pr-12" [value]="next()" (input)="next.set(value($event))" />
+                <button type="button" class="ao-btn-icon absolute right-1.5 top-1/2 -translate-y-1/2" [attr.aria-label]="showNext() ? 'Hide password' : 'Show password'" (click)="showNext.set(!showNext())">
+                  <ao-icon [name]="showNext() ? 'eyeOff' : 'eye'" />
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="ao-label" for="sec-confirm">Confirm new password</label>
+              <input id="sec-confirm" [type]="showNext() ? 'text' : 'password'" autocomplete="new-password" class="ao-input w-full" [value]="confirm()" (input)="confirm.set(value($event))" />
+            </div>
+          </div>
+        }
+
+        @if (passwordError()) {
+          <p class="mt-3 text-sm text-error-600" role="alert">{{ passwordError() }}</p>
+        }
+      </section>
+
+      <footer class="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50/60 px-5 py-4 dark:border-white/10 dark:bg-white/[0.02] sm:px-6">
+        <button type="button" class="ao-btn-outline" (click)="back()"><ao-icon name="chevronLeft" class="!size-4" /> Back</button>
+        <button type="submit" class="ao-btn-primary">Save changes</button>
+      </footer>
+    </form>
+  </ao-state>
+</div>
+
+<app-toast [message]="toast()" (dismissed)="toast.set('')" />

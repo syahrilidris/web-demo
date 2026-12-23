@@ -1,0 +1,321 @@
+{
+  "brand": {
+    "name": "Demo",
+    "partner": "Study"
+  },
+  "navigation": [
+    { "label": "About", "href": "/about" },
+    {
+      "label": "Why Malaysia",
+      "href": "/why-malaysia",
+      "children": [
+        { "label": "Explore Malaysia", "href": "/why-malaysia" },
+        { "label": "What Our Students Say", "href": "/what-our-students-say" }
+      ]
+    },
+    { "label": "Institutions", "href": "/institutions" },
+    { "label": "Field of Study", "href": "/courses" },
+    { "label": "Courses", "href": "/courses/listing" },
+    { "label": "How to Apply", "href": "/how-to-apply" }
+  ],
+  "signIn": { "label": "Sign in", "href": "/signin" },
+  "register": { "label": "Register", "href": "/signup" },
+  "hero": {
+    "title": "Study in Malaysia.\nStart with Demo.",
+    "subtitle": "Create your profile once and apply to universities across Malaysia. One profile. One application. Track every decision in one place.",
+    "primaryAction": { "label": "Create your profile", "href": "/signup" },
+    "secondaryAction": { "label": "Explore universities", "href": "#search" },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=80",
+      "alt": "University students collaborating on campus"
+    },
+    "images": [
+      {
+        "src": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=80",
+        "alt": "University students collaborating on campus"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1800&q=80",
+        "alt": "University students working together on a laptop"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1800&q=80",
+        "alt": "University students studying together"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1800&q=80",
+        "alt": "University students in a lecture hall"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1800&q=80",
+        "alt": "University student reading in a library"
+      }
+    ],
+    "search": {
+      "title": "Find courses and universities in Malaysia",
+      "queryLabel": "Search",
+      "queryPlaceholder": "Course or keyword",
+      "submitLabel": "Search",
+      "resultLead": "The course catalogue will appear here once it is connected.",
+      "filters": [
+        {
+          "id": "programme",
+          "label": "Programme",
+          "placeholder": "Any programme",
+          "options": [
+            { "value": "foundation", "label": "Foundation" },
+            { "value": "diploma", "label": "Diploma" },
+            { "value": "bachelors", "label": "Bachelor's degree" },
+            { "value": "masters", "label": "Master's degree" },
+            { "value": "doctorate", "label": "Doctorate" }
+          ]
+        },
+        {
+          "id": "university",
+          "label": "University",
+          "placeholder": "Any university",
+          "options": [
+            { "value": "um", "label": "Universiti Malaya" },
+            { "value": "ukm", "label": "Universiti Kebangsaan Malaysia" },
+            { "value": "upm", "label": "Universiti Putra Malaysia" },
+            { "value": "usm", "label": "Universiti Sains Malaysia" },
+            { "value": "utm", "label": "Universiti Teknologi Malaysia" },
+            { "value": "uitm", "label": "Universiti Teknologi MARA" }
+          ]
+        }
+      ]
+    }
+  },
+  "profile": {
+    "id": "about",
+    "title": "Your ambition.\nOne application profile.",
+    "lead": "Build your profile once. Share it with every university you choose.",
+    "body": "Add your academic background, documents, and preferences. When you are ready, send the same profile to the universities that fit you — without filling the same form again.",
+    "primaryAction": { "label": "Start your profile", "href": "/signup" },
+    "secondaryAction": { "label": "See how it works", "href": "#apply" },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=80",
+      "alt": "Students gathered together on a campus"
+    },
+    "capabilities": [
+      { "title": "Academic history", "body": "Qualifications in one place" },
+      { "title": "Documents", "body": "Upload once, reuse often" },
+      { "title": "Preferences", "body": "Field, level, location" },
+      { "title": "Eligibility", "body": "Check before you submit" },
+      { "title": "Multi-university", "body": "Same profile, many choices" },
+      { "title": "Decision tracking", "body": "Status without portal hopping" }
+    ]
+  },
+  "benefits": {
+    "title": "More choice. Less repetition.",
+    "items": [
+      {
+        "title": "Programme match",
+        "body": "See courses aligned with your qualifications, your field, and the level you want to study."
+      },
+      {
+        "title": "One application",
+        "body": "Send the same profile to every university you choose. No repeated forms."
+      },
+      {
+        "title": "Status tracking",
+        "body": "Follow each decision without opening a different portal for every university."
+      },
+      {
+        "title": "One profile",
+        "body": "Build your academic background, documents, and preferences once and keep them."
+      },
+      {
+        "title": "Campus discovery",
+        "body": "Explore Malaysian universities and picture your life as a student there."
+      },
+      {
+        "title": "Offer to arrival",
+        "body": "Accept your place, then continue with the student pass and your first term."
+      }
+    ]
+  },
+  "campus": {
+    "title": "Picture your life as a student in Malaysia.",
+    "action": { "label": "Explore campuses", "href": "#students" },
+    "image": {
+      "src": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=2000&q=80",
+      "alt": "Students walking through a university building"
+    }
+  },
+  "apply": {
+    "id": "apply",
+    "title": "How to apply to Malaysian universities.",
+    "note": "Demo is the one application profile. You keep it.",
+    "steps": [
+      { "title": "Create your account", "body": "Register and start your application profile." },
+      { "title": "Search and choose", "body": "Find programmes and universities that fit." },
+      { "title": "Documents & eligibility", "body": "Add what each university needs to review you." },
+      { "title": "Submit and pay", "body": "Send your profile and settle any application fee." },
+      { "title": "Track decisions", "body": "Follow every outcome from one dashboard." },
+      { "title": "Accept your offer", "body": "Take your place and continue the student pass." }
+    ],
+    "status": [
+      { "label": "Profile", "value": "1" },
+      { "label": "Universities", "value": "Many" },
+      { "label": "Forms to repeat", "value": "0" },
+      { "label": "Decision hub", "value": "1" }
+    ]
+  },
+  "audiences": {
+    "students": {
+      "id": "students",
+      "title": "For international students",
+      "body": "Build one profile, choose the universities that fit, and follow every decision until you accept a place in Malaysia.",
+      "action": { "label": "Create your profile", "href": "/signup" }
+    },
+    "institutions": {
+      "id": "institutions",
+      "title": "For institutions",
+      "body": "Receive applications from students who already hold one complete profile, and review them in one place.",
+      "action": { "label": "Contact Demo", "href": "#contact" }
+    }
+  },
+  "offer": {
+    "title": "Your offer is just the beginning.",
+    "body": "Accept your place, then continue with the student pass and your first term in Malaysia.",
+    "stores": [
+      { "label": "App Store", "href": "#" },
+      { "label": "Google Play", "href": "#" }
+    ],
+    "image": {
+      "src": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1400&q=80",
+      "alt": "Student working on a laptop"
+    }
+  },
+  "faq": {
+    "title": "Questions before you apply.",
+    "items": [
+      {
+        "question": "Who is Demo for?",
+        "answer": "International students who want to study in Malaysia, and the universities that receive their applications."
+      },
+      {
+        "question": "Can I apply to more than one university?",
+        "answer": "Yes. You keep one profile and send it to every university you choose."
+      },
+      {
+        "question": "What does it cost?",
+        "answer": "Creating your profile is free. A university may charge its own application fee when you submit."
+      },
+      {
+        "question": "Is this an official service?",
+        "answer": "No. This is a demonstration site with sample data. It does not process real applications."
+      }
+    ]
+  },
+  "closing": {
+    "title": "Your place in Malaysia starts with a first step.",
+    "body": "One profile. Multiple universities. Start your Malaysia application journey today.",
+    "supportLabel": "Ready when you are",
+    "supportDetail": "Create your free Demo profile",
+    "action": { "label": "Create your profile", "href": "/signup" }
+  },
+  "footer": {
+    "id": "contact",
+    "summary": "A demonstration site.\nNot an official service.",
+    "social": [
+      {
+        "network": "facebook",
+        "label": "Facebook",
+        "href": ""
+      },
+      {
+        "network": "x",
+        "label": "X",
+        "href": ""
+      },
+      {
+        "network": "youtube",
+        "label": "YouTube",
+        "href": ""
+      }
+    ],
+    "columns": [
+      {
+        "title": "Study",
+        "links": [
+          {
+            "label": "Institutes",
+            "href": "/institutions"
+          },
+          {
+            "label": "Courses",
+            "href": "/courses/listing"
+          },
+          {
+            "label": "Why Malaysia",
+            "href": "/why-malaysia"
+          },
+          {
+            "label": "What Our Students Say",
+            "href": "/what-our-students-say"
+          }
+        ]
+      },
+      {
+        "title": "Apply",
+        "links": [
+          {
+            "label": "How to Apply",
+            "href": "/how-to-apply"
+          },
+          {
+            "label": "Track My Application",
+            "href": "/signin"
+          },
+          {
+            "label": "Frequently Asked Questions",
+            "href": "/faq"
+          }
+        ]
+      },
+      {
+        "title": "Student Life",
+        "links": [
+          {
+            "label": "Scholarships",
+            "href": ""
+          },
+          {
+            "label": "Student Accommodation",
+            "href": ""
+          },
+          {
+            "label": "Connect with Students",
+            "href": ""
+          },
+          {
+            "label": "Contact us",
+            "href": "mailto:hello@example.com"
+          }
+        ]
+      }
+    ],
+    "notice": "For demonstration only. Content is sample data and no real applications are processed.",
+    "legal": "© 2026 Demo.",
+    "legalLinks": [
+      {
+        "label": "About Us",
+        "href": "/about"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund-policy"
+      },
+      {
+        "label": "Terms & Conditions",
+        "href": "/terms-of-use"
+      }
+    ]
+  }
+}

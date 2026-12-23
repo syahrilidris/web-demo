@@ -1,0 +1,23 @@
+{
+  "hero": { "title": "FIELD OF STUDY" },
+  "intro": {
+    "title": "Explore our courses",
+    "body": "Browse available courses by category and find programmes that match your interests and career goals.",
+    "action": "View all courses"
+  },
+  "heading": "Browse courses by field of study",
+  "fields": [
+    { "code": "00", "label": "Generic programmes and qualifications", "programme_count": 0, "open_intake": false, "banner": "images/field-of-study/fos-00.svg" },
+    { "code": "01", "label": "Education", "programme_count": 22, "open_intake": true, "banner": "images/field-of-study/fos-01.svg" },
+    { "code": "02", "label": "Arts and humanities", "programme_count": 35, "open_intake": true, "banner": "images/field-of-study/fos-02.svg" },
+    { "code": "03", "label": "Social sciences, journalism and information", "programme_count": 13, "open_intake": true, "banner": "images/field-of-study/fos-03.svg" },
+    { "code": "04", "label": "Business, administration and law", "programme_count": 8, "open_intake": true, "banner": "images/field-of-study/fos-04.svg" },
+    { "code": "05", "label": "Natural sciences, mathematics and statistics", "programme_count": 15, "open_intake": true, "banner": "images/field-of-study/fos-05.svg" },
+    { "code": "06", "label": "Information and communication technologies", "programme_count": 8, "open_intake": true, "banner": "images/field-of-study/fos-06.svg" },
+    { "code": "07", "label": "Engineering, manufacturing and construction", "programme_count": 35, "open_intake": true, "banner": "images/field-of-study/fos-07.svg" },
+    { "code": "08", "label": "Agriculture, forestry, fisheries and veterinary", "programme_count": 2, "open_intake": false, "banner": "images/field-of-study/fos-08.svg" },
+    { "code": "09", "label": "Health and welfare", "programme_count": 38, "open_intake": true, "banner": "images/field-of-study/fos-09.svg" },
+    { "code": "10", "label": "Services", "programme_count": 3, "open_intake": false, "banner": "images/field-of-study/fos-10.svg" },
+    { "code": "99", "label": "Field unknown", "programme_count": 0, "open_intake": false, "banner": "" }
+  ]
+}

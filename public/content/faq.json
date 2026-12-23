@@ -1,0 +1,26 @@
+{
+  "hero": { "title": "FREQUENTLY ASKED QUESTIONS" },
+  "body": "Below you'll find answers to the questions we get asked the most about Demo.",
+  "email": "hello@example.com",
+  "closing": {
+    "title": "Still have questions?",
+    "body": "Our team is happy to help with anything about your account or application."
+  },
+  "items": [
+    { "question": "What is Demo?", "answer": "Demo is a sample application portal. It shows how international students could find courses, apply to Malaysian institutions and track every application from one place." },
+    { "question": "Who can use Demo?", "answer": "International students who want to study in Malaysia, and the institutions that receive and process their applications." },
+    { "question": "How do I apply through Demo?", "answer": "Create an account, complete your profile, upload your documents, choose your courses and intakes, then submit. The How to Apply page walks through each step." },
+    { "question": "Can I apply to more than one university?", "answer": "Yes. You fill in your profile once and can send it to every university you choose." },
+    { "question": "How long does it take to get an offer?", "answer": "Institutions aim to issue admission offers within 5 working days of receiving a complete application. Missing documents can delay this." },
+    { "question": "How much does it cost to apply through Demo?", "answer": "Creating your account and profile is free. A university may charge its own application fee, which is shown before you submit." },
+    { "question": "What documents do I need to apply?", "answer": "Usually your passport, academic certificates and transcripts, and proof of English proficiency. Some courses ask for more." },
+    { "question": "Can I track my application status?", "answer": "Yes. Sign in to see the status of each application. You also get an email when an institution updates it." },
+    { "question": "Does Demo help with visa processing?", "answer": "After you accept an offer, you continue to student pass and visa processing as a separate step." },
+    { "question": "Is it mandatory to apply through Demo?", "answer": "Requirements differ between institutions. Check with the institution you are interested in if you are unsure." },
+    { "question": "What types of courses can I apply for?", "answer": "Diploma, bachelor's, master's and doctoral programmes across all the major fields of study." },
+    { "question": "What happens if I don't receive an offer?", "answer": "You can apply to other courses or a later intake. Your profile and documents stay saved, so you don't need to enter them again." },
+    { "question": "Can I pay application fees through Demo?", "answer": "Yes. Any application fee is paid as part of submitting your application." },
+    { "question": "How does Demo communicate with universities?", "answer": "Your profile and documents are sent to the institution through the platform, and their updates and requests appear in your account." },
+    { "question": "Why should I use Demo?", "answer": "One profile, one place to compare courses, and one dashboard to follow every application." }
+  ]
+}

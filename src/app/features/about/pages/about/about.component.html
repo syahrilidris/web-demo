@@ -1,0 +1,198 @@
+@if (state().loading) {
+  <p class="page-shell py-24 text-sm text-gray-500">Loading About Demo.</p>
+} @else if (state().content; as content) {
+  <div #page class="overflow-x-clip bg-[#f6f7fb] dark:bg-[#0b1020]">
+    <!-- Reading progress -->
+    <div class="pointer-events-none fixed inset-x-0 top-16 z-40 h-[3px]" aria-hidden="true">
+      <div data-progress class="h-full origin-left scale-x-0 bg-gradient-to-r from-brand-500 to-accent-500"></div>
+    </div>
+
+    <!-- Hero -->
+    <section data-hero class="relative isolate overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-950 text-white">
+      <span data-orb class="pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full bg-brand-500/35 blur-3xl" aria-hidden="true"></span>
+      <span data-orb class="pointer-events-none absolute right-0 -bottom-40 h-[28rem] w-[28rem] rounded-full bg-accent-500/20 blur-3xl" aria-hidden="true"></span>
+
+      <div class="page-shell grid items-center gap-12 py-14 lg:grid-cols-12 lg:py-24">
+        <div class="lg:col-span-7">
+          <h1 data-enter class="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/10 py-1.5 pr-5 pl-3 font-outfit text-sm font-semibold">
+            <span class="h-2 w-2 rounded-full bg-accent-500" aria-hidden="true"></span>
+            {{ content.hero.title }}
+          </h1>
+          <p data-enter class="mt-8 text-sm font-semibold tracking-[0.18em] text-accent-500 uppercase">{{ content.intro.eyebrow }}</p>
+          <h2 class="mt-4 font-outfit text-4xl leading-[1.1] font-semibold tracking-[-0.035em] sm:text-5xl xl:text-6xl">
+            @for (word of words(content.intro.title); track $index) {
+              <span data-title-word class="inline-block">{{ word }}</span>{{ ' ' }}
+            }
+          </h2>
+          <div data-enter class="mt-8 h-1 w-20 rounded-full bg-gradient-to-r from-brand-400 to-accent-500" aria-hidden="true"></div>
+        </div>
+
+        <!-- Photo collage that follows the pointer -->
+        <figure class="lg:col-span-5">
+          <div class="relative mx-auto aspect-square w-full max-w-md">
+            <div data-float data-depth="10" class="absolute top-0 right-0 w-[78%]">
+              <div data-collage class="aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/20">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=75" alt="Students on a university campus" class="h-full w-full object-cover" />
+              </div>
+            </div>
+            <div data-float data-depth="26" class="absolute bottom-0 left-0 w-[52%]">
+              <div data-collage class="aspect-square overflow-hidden rounded-3xl shadow-2xl ring-4 ring-brand-900">
+                <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=75" alt="" class="h-full w-full object-cover" />
+              </div>
+            </div>
+            <div data-float data-depth="40" class="absolute top-[8%] left-[4%]">
+              <span data-collage class="flex h-20 w-20 items-center justify-center rounded-3xl bg-accent-500 text-brand-950 shadow-2xl" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="h-10 w-10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z" /><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6" /></svg>
+              </span>
+            </div>
+          </div>
+          <figcaption data-enter class="mt-4 text-right text-xs tracking-[0.14em] text-white/70 uppercase">Study in Malaysia with one profile</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Introduction: words light up as they are read -->
+    <section class="page-shell py-16 lg:py-24">
+      <div class="mx-auto max-w-4xl space-y-8">
+        @for (paragraph of content.intro.body; track paragraph) {
+          <p data-read class="font-outfit text-2xl leading-relaxed font-medium tracking-[-0.01em] text-gray-900 sm:text-3xl sm:leading-relaxed dark:text-white">
+            @for (word of words(paragraph); track $index) {
+              <span data-word>{{ word }}</span>{{ ' ' }}
+            }
+          </p>
+        }
+      </div>
+    </section>
+
+    <!-- Who is behind: panels open on hover, focus or tap -->
+    <section class="page-shell pb-16 lg:pb-24">
+      <h3 data-rise class="mb-8 font-outfit text-3xl font-semibold tracking-[-0.03em] text-gray-900 sm:text-4xl dark:text-white">{{ content.behind.title }}</h3>
+      <div data-group class="flex flex-col gap-4 lg:h-[460px] lg:flex-row">
+        @for (item of content.behind.items; track item.title; let i = $index) {
+          <article
+            data-item
+            tabindex="0"
+            class="relative isolate flex min-h-72 min-w-0 cursor-pointer flex-col justify-end overflow-hidden rounded-3xl p-6 text-white outline-none transition-[flex-grow] duration-700 ease-out focus-visible:ring-4 focus-visible:ring-accent-500 motion-reduce:transition-none lg:min-h-0 lg:basis-0 sm:p-8"
+            [style.flex-grow]="openPanel() === i ? 2.4 : 1"
+            (mouseenter)="openPanel.set(i)"
+            (focus)="openPanel.set(i)"
+            (click)="openPanel.set(i)"
+          >
+            <img [src]="behindPhotos[i % behindPhotos.length]" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 motion-reduce:transition-none" [class.scale-110]="openPanel() === i" loading="lazy" />
+            <span class="absolute inset-0 -z-10 bg-gradient-to-t from-brand-950 via-brand-900/70 to-brand-900/20" aria-hidden="true"></span>
+            <span class="mb-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/15 font-outfit text-sm font-bold backdrop-blur-md">{{ padded(i) }}</span>
+            <h4 class="mt-6 font-outfit text-2xl font-semibold">{{ item.title }}</h4>
+            <div
+              class="grid transition-[grid-template-rows,opacity] duration-500 motion-reduce:transition-none"
+              [class]="openPanel() === i ? 'grid-rows-[1fr]' : 'grid-rows-[1fr] lg:grid-rows-[0fr] lg:opacity-0'"
+            >
+              <div class="overflow-hidden">
+                <p class="max-w-md pt-3 text-base leading-7 text-white/85">{{ item.body }}</p>
+              </div>
+            </div>
+            <span class="mt-5 block h-1 rounded-full bg-accent-500 transition-[width] duration-500" [class]="openPanel() === i ? 'w-24' : 'w-10'" aria-hidden="true"></span>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="page-shell pb-16 lg:pb-24">
+      <div data-group class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        @for (stat of content.stats; track stat.label; let i = $index) {
+          <article data-item class="group relative overflow-hidden rounded-3xl border border-gray-200/80 bg-white p-7 shadow-theme-float transition-[translate,box-shadow] duration-300 hover:-translate-y-2 hover:shadow-theme-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-white/10 dark:bg-gray-dark">
+            <span class="absolute inset-0 origin-bottom scale-y-0 bg-gradient-to-br from-brand-600 to-brand-900 transition-transform duration-500 group-hover:scale-y-100 motion-reduce:transition-none" aria-hidden="true"></span>
+            <span class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-500 dark:bg-brand-500/15 dark:text-brand-300" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="statIcons[i % statIcons.length]" /></svg>
+            </span>
+            <p data-count class="relative mt-8 font-outfit text-6xl font-semibold tracking-[-0.04em] tabular-nums text-brand-500 transition-colors duration-300 group-hover:text-accent-500">{{ stat.value }}</p>
+            <p class="relative mt-2 text-base leading-6 text-gray-600 transition-colors duration-300 group-hover:text-white dark:text-gray-300">{{ stat.label }}</p>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- Vision -->
+    <section class="relative isolate overflow-hidden bg-brand-950">
+      <img data-parallax src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=2000&q=75" alt="" class="absolute inset-0 -z-20 h-full w-full object-cover" loading="lazy" />
+      <span class="absolute inset-0 -z-10 bg-gradient-to-br from-brand-950/90 via-brand-900/80 to-brand-700/70" aria-hidden="true"></span>
+      <div class="page-shell py-20 text-center lg:py-32">
+        <p data-rise class="text-sm font-semibold tracking-[0.2em] text-accent-500 uppercase">{{ content.vision.title }}</p>
+        <blockquote class="mx-auto mt-8 max-w-5xl">
+          <p data-read class="font-outfit text-2xl leading-snug font-medium tracking-[-0.02em] text-white sm:text-4xl sm:leading-snug">
+            @for (word of words(content.vision.quote); track $index) {
+              <span data-word>{{ word }}</span>{{ ' ' }}
+            }
+          </p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- What sets us apart: the picture follows the point being read -->
+    <section class="page-shell py-16 lg:py-24">
+      <div data-rise class="max-w-2xl">
+        <p class="text-sm font-semibold tracking-[0.14em] text-brand-500 uppercase dark:text-brand-300">{{ content.apart.eyebrow }}</p>
+        <h2 class="mt-3 display-title">{{ content.apart.title }}</h2>
+      </div>
+
+      <div class="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div class="hidden lg:block" aria-hidden="true">
+          <div class="sticky top-28 h-[min(520px,calc(100vh-9rem))] overflow-hidden rounded-[2rem] shadow-theme-lg">
+            @for (item of content.apart.items; track item.title; let i = $index) {
+              <img
+                [src]="apartPhotos[i % apartPhotos.length]"
+                alt=""
+                class="absolute inset-0 h-full w-full object-cover transition-[opacity,scale] duration-700 motion-reduce:transition-none"
+                [class]="activePoint() === i ? 'scale-100 opacity-100' : 'scale-110 opacity-0'"
+                loading="lazy"
+              />
+            }
+            <span class="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-transparent to-transparent"></span>
+            <div class="absolute inset-x-8 bottom-8 flex items-end justify-between gap-6 text-white">
+              <span class="font-outfit text-8xl leading-none font-semibold">{{ padded(activePoint()) }}</span>
+              <span class="flex gap-2 pb-2">
+                @for (item of content.apart.items; track item.title; let i = $index) {
+                  <span class="h-1.5 rounded-full transition-all duration-500" [class]="activePoint() === i ? 'w-10 bg-accent-500' : 'w-3 bg-white/40'"></span>
+                }
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <ol class="space-y-5 lg:space-y-8 lg:py-10">
+          @for (item of content.apart.items; track item.title; let i = $index) {
+            <li data-point [attr.data-index]="i" data-rise class="lg:flex lg:min-h-52 lg:items-center">
+              <article
+                class="w-full rounded-3xl border bg-white p-7 transition-[border-color,box-shadow,opacity] duration-500 motion-reduce:transition-none dark:bg-gray-dark"
+                [class]="activePoint() === i ? 'border-brand-300 shadow-theme-lg dark:border-brand-500/60' : 'border-gray-200/80 lg:opacity-60 dark:border-white/10'"
+              >
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-accent-500 text-sm font-bold text-white">{{ padded(i) }}</span>
+                <h3 class="mt-5 font-outfit text-2xl font-semibold text-gray-900 dark:text-white">{{ item.title }}</h3>
+                <p class="mt-3 text-base leading-7 text-gray-600 dark:text-gray-300">{{ item.body }}</p>
+              </article>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="page-shell pb-16 lg:pb-24">
+      <div data-closing class="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 px-6 py-14 text-center text-white sm:px-10 lg:py-20">
+        <span data-orb class="pointer-events-none absolute -top-24 -right-16 -z-10 h-72 w-72 rounded-full bg-accent-500/30 blur-3xl" aria-hidden="true"></span>
+        <span data-orb class="pointer-events-none absolute -bottom-28 -left-16 -z-10 h-80 w-80 rounded-full bg-brand-500/40 blur-3xl" aria-hidden="true"></span>
+        <h2 class="mx-auto max-w-3xl font-outfit text-3xl leading-tight font-semibold tracking-[-0.03em] sm:text-5xl">{{ content.closing.title }}</h2>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/85">{{ content.closing.body }}</p>
+        <div data-magnet class="mt-10 inline-block">
+          <app-button size="md" variant="light" [href]="content.closing.action.href" [label]="content.closing.action.label" />
+        </div>
+        <p class="mt-8 text-sm text-white/75">
+          {{ content.closing.supportLabel }}
+          <a class="ml-1 font-semibold text-accent-500 underline-offset-4 hover:underline" [href]="'mailto:' + content.closing.email">{{ content.closing.email }}</a>
+        </p>
+      </div>
+    </section>
+  </div>
+} @else {
+  <p class="page-shell py-24 text-sm text-gray-500">The About page content could not be loaded.</p>
+}

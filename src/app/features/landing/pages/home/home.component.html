@@ -1,0 +1,15 @@
+@if (state().loading) {
+  <p class="page-shell py-24 text-sm text-gray-500">Loading Demo.</p>
+} @else if (state().content; as content) {
+  <app-hero-section [hero]="content.hero" />
+  <app-benefits-section [benefits]="content.benefits" />
+  <app-profile-section [profile]="content.profile" />
+  <app-apply-steps-section [apply]="content.apply" />
+  <app-campus-section [campus]="content.campus" />
+  <app-audiences-section [audiences]="content.audiences" />
+  <app-offer-section [offer]="content.offer" />
+  <app-faq-section [faq]="content.faq" />
+  <app-closing-section [closing]="content.closing" />
+} @else {
+  <p class="page-shell py-24 text-sm text-gray-500">The page content could not be loaded.</p>
+}

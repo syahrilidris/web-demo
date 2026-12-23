@@ -1,0 +1,69 @@
+{
+  "hero": { "title": "HOW TO APPLY" },
+  "intro": {
+    "title": "Your path to a Malaysian university",
+    "body": "Applying with Demo is quick and simple. Follow these steps, from creating your account to securing your place."
+  },
+  "stats": [
+    { "value": "6", "label": "simple steps from sign-up to student visa" },
+    { "value": "1,500+", "label": "courses across Malaysian institutions" },
+    { "value": "5 days", "label": "for institutions to issue admission offers" },
+    { "value": "Visa", "label": "integrated student pass step" }
+  ],
+  "steps": [
+    {
+      "title": "Sign up",
+      "subtitle": "Create your account and set up your profile",
+      "paragraphs": ["Your Demo profile is your universal application form. The sooner you complete it, the sooner you can apply to the programme you want."],
+      "highlights": ["Enter your information once", "Use it to apply to multiple universities"],
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=70",
+      "alt": "Students with laptops around a café table"
+    },
+    {
+      "title": "Explore",
+      "subtitle": "Find your institution and course",
+      "paragraphs": ["Find the programme that matches your academic and career goals, from engineering to business and from arts to sciences."],
+      "highlights": ["Filter by field of study, qualification or institution", "Undergraduate and postgraduate programmes"],
+      "image": "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1200&q=70",
+      "alt": "A student walking between library shelves",
+      "link": { "label": "Browse courses", "href": "/courses/listing" }
+    },
+    {
+      "title": "Track progress",
+      "subtitle": "Check your application status any time",
+      "paragraphs": ["Once you submit your documents, you can follow each application from your dashboard."],
+      "highlights": ["See the status of every application", "Get an email when an institution updates it"],
+      "image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=70",
+      "alt": "Students checking a laptop together"
+    },
+    {
+      "title": "Quality check",
+      "subtitle": "We review your application before it is sent",
+      "paragraphs": ["Every application goes through an initial quality check before it reaches the institution."],
+      "highlights": ["Submit all required documents in your profile", "Incomplete applications may need changes and be delayed"],
+      "image": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=70",
+      "alt": "A hand with a pen going through paperwork"
+    },
+    {
+      "title": "Receive offers",
+      "subtitle": "Get admission offers within 5 working days",
+      "paragraphs": ["Demo works directly with universities to review and process your application efficiently."],
+      "highlights": ["Institutions can issue offers within 5 working days"],
+      "image": "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1200&q=70",
+      "alt": "A group of smiling students sitting outdoors"
+    },
+    {
+      "title": "Secure your spot",
+      "subtitle": "Accept your offer and start your student visa",
+      "paragraphs": ["Congratulations! Accept your offer on Demo to confirm your place at the institution you chose."],
+      "highlights": ["Connected to the student pass step", "Begin your visa application straight after accepting"],
+      "image": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=70",
+      "alt": "Graduates throwing their caps in the air"
+    }
+  ],
+  "closing": {
+    "title": "Ready to begin?",
+    "body": "Create your Demo account, complete your profile once, and apply to multiple Malaysian institutions with a single submission.",
+    "action": { "label": "Create your account", "href": "/signup" }
+  }
+}

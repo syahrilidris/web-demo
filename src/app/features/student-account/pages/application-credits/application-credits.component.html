@@ -1,0 +1,139 @@
+<div class="space-y-5">
+  <ao-page-header heading="Application credits" subtitle="Application credits allow you to submit applications to educational institutions. Each application requires at least 1 credit." />
+
+  <ao-state [state]="store.state()" (retry)="store.load()">
+    <div class="space-y-5">
+      <!-- Balance -->
+      <section class="grid gap-4 md:grid-cols-3" aria-label="Credit balance">
+        <div aoReveal class="relative isolate overflow-hidden rounded-2xl border border-brand-400/40 bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 p-6 text-white">
+          <span class="pointer-events-none absolute -bottom-24 -left-16 -z-10 size-56 rounded-full bg-brand-400/25 blur-3xl"></span>
+          <span class="pointer-events-none absolute -right-16 -top-20 -z-10 size-64 rounded-full border border-white/10"></span>
+          <p class="text-sm font-medium text-white/80">Available balance</p>
+          <p [aoCountUp]="store.balance()" class="mt-2 block text-5xl font-semibold tracking-tight"></p>
+        </div>
+        <div aoReveal="1" class="ao-card flex items-center gap-4 p-6">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/15"><ao-icon name="layers" class="!size-6" /></span>
+          <div>
+            <p class="text-sm text-gray-500">Total credits</p>
+            <p [aoCountUp]="store.creditsAdded()" class="block text-3xl font-semibold text-gray-900 dark:text-white"></p>
+            <p class="text-xs text-gray-400">Credits added</p>
+          </div>
+        </div>
+        <div aoReveal="2" class="ao-card flex items-center gap-4 p-6">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/15"><ao-icon name="applications" class="!size-6" /></span>
+          <div>
+            <p class="text-sm text-gray-500">Credits utilized</p>
+            <p [aoCountUp]="store.creditsUsed()" class="block text-3xl font-semibold text-gray-900 dark:text-white"></p>
+            <p class="text-xs text-gray-400">Used on {{ store.creditsUsed() }} applications</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Buy -->
+      <section aoReveal="3" class="ao-card p-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-gray-900 dark:text-white">Buy more credits</h2>
+            <p class="text-sm text-gray-500">Drag the slider to choose how many credits to buy (1 to 5).</p>
+          </div>
+          <span class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-700 dark:bg-brand-500/15 dark:text-brand-200">
+            <ao-icon name="lock" class="!size-3.5" /> Added to your balance right after payment.
+          </span>
+        </div>
+
+        <div class="mt-5 grid items-center gap-5 rounded-2xl bg-gray-50 p-5 md:grid-cols-[auto_1fr_auto] dark:bg-white/[0.03]">
+          <div class="flex size-24 flex-col items-center justify-center rounded-2xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-200">
+            <span class="text-4xl font-semibold leading-none">{{ count() }}</span>
+            <span class="mt-1 text-xs">{{ count() === 1 ? 'credit' : 'credits' }}</span>
+          </div>
+          <div class="px-1">
+            <input type="range" min="1" max="5" step="1" class="h-2 w-full cursor-pointer accent-brand-500" aria-label="Number of credits" [value]="count()" (input)="setCount($event)" />
+            <div class="mt-2 flex justify-between text-sm text-gray-500" aria-hidden="true">
+              @for (n of packs; track n) {
+                <span [class]="n === count() ? 'font-semibold text-brand-600' : ''">{{ n }}</span>
+              }
+            </div>
+          </div>
+          <div class="text-center">
+            <button type="button" class="ao-btn-primary w-full md:w-auto" (click)="purchase()">
+              <ao-icon name="cart" class="!size-4.5" /> Purchase {{ count() }} {{ count() === 1 ? 'credit' : 'credits' }}
+            </button>
+            <p class="mt-2 text-xs text-gray-500">Covers {{ count() }} {{ count() === 1 ? 'application' : 'applications' }}.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- History -->
+      <section aoReveal="4" class="ao-card overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 p-5">
+          <h2 class="text-base font-semibold text-gray-900 dark:text-white">Credit history</h2>
+          <div class="inline-flex rounded-xl bg-gray-100 p-1 dark:bg-white/5" role="tablist" aria-label="Filter history">
+            @for (item of filters; track item.id) {
+              <button
+                type="button"
+                role="tab"
+                class="cursor-pointer rounded-lg px-3.5 py-1.5 text-sm font-medium transition"
+                [class]="filter() === item.id ? 'bg-white text-gray-900 shadow-theme-xs dark:bg-gray-800 dark:text-white' : 'text-gray-500 hover:text-gray-800 dark:hover:text-gray-200'"
+                [attr.aria-selected]="filter() === item.id"
+                (click)="setFilter(item.id)"
+              >{{ item.label }}</button>
+            }
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="ao-table min-w-[640px]">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Reference</th>
+                <th class="text-center">Credits</th>
+                <th class="text-right">Balance</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (entry of visible(); track entry.id) {
+                <tr>
+                  <td>
+                    <span class="block font-medium text-gray-900 dark:text-white">{{ entry.date | date: 'd MMM yyyy' }}</span>
+                    <span class="text-xs text-gray-400">{{ entry.date | date: 'HH:mm' }}</span>
+                  </td>
+                  <td>
+                    <span class="flex items-center gap-3">
+                      <span
+                        class="flex size-8 shrink-0 items-center justify-center rounded-lg"
+                        [class]="entry.kind === 'topup' ? 'bg-success-50 text-success-600' : entry.kind === 'adjustment' ? 'bg-accent-50 text-accent-600' : 'bg-brand-50 text-brand-500'"
+                      >
+                        <ao-icon [name]="entry.kind === 'topup' ? 'plus' : entry.kind === 'adjustment' ? 'refresh' : 'minus'" class="!size-4" />
+                      </span>
+                      {{ entry.description }}
+                    </span>
+                  </td>
+                  <td>
+                    @if (entry.kind === 'topup') {
+                      <span class="text-gray-600">{{ entry.reference }}</span>
+                    } @else {
+                      <a [routerLink]="['/customer/applications', entry.reference]" class="font-medium text-brand-600 underline-offset-2 hover:underline dark:text-brand-300">{{ entry.reference }}</a>
+                    }
+                  </td>
+                  <td class="text-center">
+                    <span class="inline-flex min-w-10 justify-center rounded-full px-2.5 py-1 text-xs font-semibold" [class]="entry.credits > 0 ? 'bg-success-50 text-success-700' : 'bg-error-50 text-error-700'">
+                      {{ entry.credits > 0 ? '+' : '' }}{{ entry.credits }}
+                    </span>
+                  </td>
+                  <td class="text-right font-semibold text-gray-900 dark:text-white">{{ entry.balance }}</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="5" class="py-10 text-center text-gray-500">Nothing to show for this filter.</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <ao-table-footer [total]="filtered().length" [page]="page()" [pageSize]="pageSize()" (pageChange)="page.set($event)" (pageSizeChange)="setPageSize($event)" />
+      </section>
+    </div>
+  </ao-state>
+</div>
+
+<app-toast [message]="toast()" (dismissed)="toast.set('')" />

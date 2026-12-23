@@ -1,0 +1,154 @@
+<aside
+  class="fixed left-0 top-0 z-50 flex h-dvh flex-col bg-gradient-to-b from-brand-900 to-brand-950 dark:from-gray-900 dark:to-gray-950 dark:border-r dark:border-gray-800 px-3.5 text-white transition-all duration-300 ease-in-out max-xl:pt-16 -translate-x-full xl:translate-x-0"
+  [style.width.px]="open() ? 260 : 72"
+  [class.!translate-x-0]="isMobileOpen()"
+  (mouseleave)="hideTip()"
+  (focusout)="onFocusOut($event)"
+  (keydown.escape)="hideTip()"
+>
+  <span class="pointer-events-none absolute inset-0 overflow-hidden">
+    <span class="absolute -right-20 -top-16 size-56 rounded-full bg-accent-500/15 blur-3xl"></span>
+  </span>
+
+  <a [routerLink]="homeLink()" class="relative flex h-20 shrink-0 items-center justify-center" aria-label="Demo dashboard">
+    @if (open()) {
+      <img src="images/logo/demo-white-logo.svg" alt="Demo" class="w-40 brightness-0 invert" />
+    } @else {
+      <span class="flex size-10 items-center justify-center rounded-xl bg-white text-lg font-bold text-brand-600">M</span>
+    }
+  </a>
+
+  <nav class="no-scrollbar relative flex min-h-0 flex-1 flex-col overflow-y-auto pb-5" aria-label="Main" (scroll)="hideTip()">
+    @for (group of groups(); track group.title; let first = $first) {
+    @if (group.title) {
+      @if (open()) {
+        <button
+          type="button"
+          class="mb-1 flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45 transition-colors hover:text-white/80"
+          [class.mt-3]="!first"
+          [attr.aria-expanded]="!isFolded(group)"
+          (click)="toggleGroup(group)"
+        >
+          {{ group.title }}
+          <ao-icon name="chevronDown" class="!size-3.5 transition-transform duration-300" [class.-rotate-90]="isFolded(group)" />
+        </button>
+      } @else if (!first) {
+        <hr class="mx-3 my-3 border-white/10" />
+      }
+    }
+    <ul class="flex flex-col gap-1" [class.hidden]="open() && isFolded(group)">
+      @for (item of group.items; track item.path; let i = $index) {
+        <li [aoReveal]="i">
+          @if (item.subItems) {
+            <button
+              type="button"
+              class="group relative flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-colors"
+              [class]="isActive(item) ? 'bg-white/10 text-white' : 'text-white/70 hover:bg-white/5 hover:text-white'"
+              [class.justify-center]="!open()"
+              [attr.aria-expanded]="open() ? isSubmenuOpen(item) : visibleTip()?.item === item"
+              [attr.aria-label]="open() ? null : item.name"
+              (mouseenter)="showTip($event, item.name, item)"
+              (focus)="showTip($event, item.name, item)"
+              (click)="toggleSubmenu(item, $event)"
+            >
+              @if (isActive(item)) {
+                <span class="absolute inset-y-2 left-0 w-1 rounded-full bg-accent-500"></span>
+              }
+              <ao-icon [name]="item.icon" />
+              @if (open()) {
+                <span class="flex-1 truncate">{{ item.name }}</span>
+                <ao-icon name="chevronDown" class="!size-4 transition-transform duration-300" [class.rotate-180]="isSubmenuOpen(item)" />
+              }
+            </button>
+            @if (open()) {
+              <div class="grid transition-[grid-template-rows] duration-300 ease-out" [class]="isSubmenuOpen(item) ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
+                <ul class="min-h-0 overflow-hidden" [class.invisible]="!isSubmenuOpen(item)">
+                  @for (sub of item.subItems; track sub.path) {
+                    <li class="ml-5 border-l border-white/10 pl-3 first:mt-1">
+                      <a
+                        [routerLink]="sub.path"
+                        class="block rounded-lg px-3 py-2 text-sm transition-colors"
+                        [class]="isCurrent(sub.path) ? 'bg-white/10 font-semibold text-accent-500' : 'text-white/60 hover:bg-white/5 hover:text-white'"
+                        [attr.aria-current]="isCurrent(sub.path) ? 'page' : null"
+                        (click)="followLink()"
+                      >{{ sub.name }}</a>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          } @else {
+            <a
+              [routerLink]="item.path"
+              class="group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors"
+              [class]="isActive(item) ? 'bg-white/10 text-white' : 'text-white/70 hover:bg-white/5 hover:text-white'"
+              [class.justify-center]="!open()"
+              [attr.aria-current]="isActive(item) ? 'page' : null"
+              [attr.aria-label]="open() ? null : item.name"
+              (mouseenter)="showTip($event, item.name)"
+              (focus)="showTip($event, item.name)"
+              (click)="followLink()"
+            >
+              @if (isActive(item)) {
+                <span class="absolute inset-y-2 left-0 w-1 rounded-full bg-accent-500"></span>
+              }
+              <ao-icon [name]="item.icon" class="transition-transform group-hover:scale-110" />
+              @if (open()) {
+                <span class="truncate">{{ item.name }}</span>
+              }
+            </a>
+          }
+        </li>
+      }
+    </ul>
+    }
+  </nav>
+
+  <!-- Theme, notifications and account -->
+  <div class="relative shrink-0 border-t border-white/10 py-3.5">
+    <div class="flex gap-3" [class]="open() ? 'flex-col' : 'flex-col items-center'">
+      <div class="flex gap-3" [class]="open() ? 'px-1.5' : 'flex-col items-center'">
+        <app-theme-toggle-button
+          class="block [&>button]:!border-white/10 [&>button]:!bg-white/10 [&>button]:!text-white/80 [&>button]:cursor-pointer [&>button:hover]:!bg-white/20"
+          (mouseenter)="showTip($event, 'Light / dark mode')"
+          (focusin)="showTip($event, 'Light / dark mode')"
+          (click)="hideTip()"
+        />
+        <app-notification-dropdown class="block"
+          (mouseenter)="showTip($event, 'Notifications')"
+          (focusin)="showTip($event, 'Notifications')"
+          (click)="hideTip()"
+        />
+      </div>
+      <app-user-dropdown class="block"
+        [compact]="!open()"
+        (mouseenter)="showTip($event, 'Profile')"
+        (focusin)="showTip($event, 'Profile')"
+        (click)="hideTip()"
+      />
+    </div>
+  </div>
+
+  @if (visibleTip(); as tip) {
+    <div class="absolute left-full z-30 pl-2 max-xl:hidden" [style.top.px]="tip.top">
+      <div class="rounded-xl bg-brand-950 text-sm text-white shadow-theme-lg ring-1 ring-white/10">
+        <p class="flex h-10 items-center whitespace-nowrap px-3.5 font-medium">{{ tip.label }}</p>
+        @if (tip.item; as item) {
+          <ul class="border-t border-white/10 p-1.5">
+            @for (sub of item.subItems; track sub.path) {
+              <li>
+                <a
+                  [routerLink]="sub.path"
+                  class="block whitespace-nowrap rounded-lg px-3 py-2 transition-colors"
+                  [class]="isCurrent(sub.path) ? 'bg-white/10 font-semibold text-accent-500' : 'text-white/70 hover:bg-white/10 hover:text-white'"
+                  [attr.aria-current]="isCurrent(sub.path) ? 'page' : null"
+                  (click)="followLink()"
+                >{{ sub.name }}</a>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  }
+</aside>

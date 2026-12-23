@@ -1,0 +1,270 @@
+{
+  "account": {
+    "firstname": "Amara",
+    "lastname": "Perera",
+    "email": "amara.perera@example.com",
+    "kyc_status": "verified",
+    "profile_locked": true
+  },
+  "active_applications": 5,
+  "unread_messages": 0,
+  "credits_history": [
+    {
+      "id": "cr8",
+      "date": "2026-11-24T11:52:00",
+      "kind": "application",
+      "description": "Course application",
+      "reference": "C00000011",
+      "credits": -1,
+      "balance": 0
+    },
+    {
+      "id": "cr7",
+      "date": "2026-11-12T09:30:00",
+      "kind": "application",
+      "description": "Course application",
+      "reference": "C00000010",
+      "credits": -1,
+      "balance": 1
+    },
+    {
+      "id": "cr6",
+      "date": "2026-11-02T16:25:00",
+      "kind": "application",
+      "description": "Course application",
+      "reference": "C00000009",
+      "credits": -1,
+      "balance": 2
+    },
+    {
+      "id": "cr5",
+      "date": "2026-11-02T16:23:00",
+      "kind": "adjustment",
+      "description": "Application canceled — credit restored",
+      "reference": "C00000008",
+      "credits": 1,
+      "balance": 3
+    },
+    {
+      "id": "cr4",
+      "date": "2026-11-02T16:22:00",
+      "kind": "application",
+      "description": "Course application",
+      "reference": "C00000008",
+      "credits": -1,
+      "balance": 2
+    },
+    {
+      "id": "cr3",
+      "date": "2026-10-29T14:05:00",
+      "kind": "application",
+      "description": "Course application",
+      "reference": "C00000007",
+      "credits": -1,
+      "balance": 3
+    },
+    {
+      "id": "cr2",
+      "date": "2026-10-28T10:40:00",
+      "kind": "application",
+      "description": "Course application",
+      "reference": "C00000006",
+      "credits": -1,
+      "balance": 4
+    },
+    {
+      "id": "cr1",
+      "date": "2026-10-15T08:15:00",
+      "kind": "topup",
+      "description": "Credit top-up (5 credits)",
+      "reference": "TOPUP-0001",
+      "credits": 5,
+      "balance": 5
+    }
+  ],
+  "addresses": {
+    "billing": {
+      "firstname": "Amara",
+      "lastname": "Perera",
+      "street": "Jalan Teknologi 8/1",
+      "city": "Cyberjaya",
+      "postcode": "63000",
+      "region": "Selangor",
+      "country": "Malaysia",
+      "telephone": "0123456789"
+    },
+    "shipping": {
+      "firstname": "Amara",
+      "lastname": "Perera",
+      "street": "Jalan Teknologi 8/1",
+      "city": "Cyberjaya",
+      "postcode": "63000",
+      "region": "Selangor",
+      "country": "Malaysia",
+      "telephone": "0123456789"
+    },
+    "additional": []
+  },
+  "newsletter": {
+    "subscribed": true
+  },
+  "profile": {
+    "passport": {
+      "td_name1": "AMARA",
+      "td_name2": "KAVINDI",
+      "td_name3": "PERERA",
+      "td_type": "International Passport",
+      "td_no": "N1234567",
+      "td_issued_country": "Sri Lanka",
+      "td_issued_on": "2021-11-23",
+      "td_expired_on": "2031-11-23",
+      "doc_td_pages": "passport-scan.pdf"
+    },
+    "personal": {
+      "photo": "passport-photo.jpg",
+      "dob": "1998-04-12",
+      "gender": "Female",
+      "cob": "Sri Lanka",
+      "coo": "Sri Lanka",
+      "cor": "Sri Lanka",
+      "nationality": "Sri Lanka",
+      "marital_status": "Single",
+      "mobile": "+94 771234567",
+      "doc_school_letter": ""
+    },
+    "academic": {
+      "entries": [
+        {
+          "id": "ac2",
+          "education_level": "Bachelor's Degree",
+          "country_id": "Sri Lanka",
+          "institute_name": "University of Colombo",
+          "institute_address": "Cumaratunga Munidasa Mawatha, Colombo 03",
+          "institute_email": "",
+          "start_year": "2018",
+          "end_year": "2022",
+          "programme": "Accounting",
+          "cgpa_value": "3.40",
+          "cgpa_scale": "4.00",
+          "subjects": [
+            {
+              "subject": "Financial Accounting",
+              "grade": "A"
+            },
+            {
+              "subject": "Auditing",
+              "grade": "B+"
+            }
+          ],
+          "certificates": [
+            "degree-transcript.pdf"
+          ]
+        },
+        {
+          "id": "ac1",
+          "education_level": "Advanced Level (Pre-university)",
+          "country_id": "Sri Lanka",
+          "institute_name": "Visakha Vidyalaya",
+          "institute_address": "Bauddhaloka Mawatha, Colombo 07",
+          "institute_email": "",
+          "start_year": "2014",
+          "end_year": "2016",
+          "programme": "Commerce stream",
+          "cgpa_value": "",
+          "cgpa_scale": "",
+          "subjects": [
+            {
+              "subject": "Economics",
+              "grade": "A"
+            },
+            {
+              "subject": "Business Studies",
+              "grade": "A"
+            }
+          ],
+          "certificates": [
+            "al-results.pdf"
+          ]
+        }
+      ]
+    },
+    "family": {
+      "guardian_name": "Sunil Perera",
+      "guardian_relationship": "Father",
+      "guardian_nationality": "Sri Lanka",
+      "guardian_td_no": "N7654321",
+      "guardian_address": "12 Temple Road, Colombo 07, Sri Lanka",
+      "guardian_phone": "+94 112345678",
+      "guardian_occupation": "Teacher",
+      "guardian_income": "Above RM 10,000"
+    },
+    "language": {
+      "lp_eng_speak": "Excellent",
+      "lp_eng_write": "Excellent",
+      "lp_eng_read": "Excellent",
+      "lp_eng_listen": "Excellent",
+      "lp_test_taken": "IELTS",
+      "lp_no_test": "",
+      "lp_exam_year": "2022",
+      "lp_reg_no": "IELTS-0099",
+      "lp_overall_score": "7.0",
+      "lp_cert_file": "ielts-certificate.pdf",
+      "lp_muet_session": "",
+      "lp_band": ""
+    },
+    "health": {
+      "hd_attestation_confirm": "yes",
+      "hd_tuberculosis": "no",
+      "hd_tuberculosis_note": "",
+      "hd_leprosy": "no",
+      "hd_leprosy_note": "",
+      "hd_hepatitis_b": "no",
+      "hd_hepatitis_b_note": "",
+      "hd_hepatitis_c": "no",
+      "hd_hepatitis_c_note": "",
+      "hd_hiv": "no",
+      "hd_hiv_note": "",
+      "hd_drug_opiates": "no",
+      "hd_drug_opiates_note": "",
+      "hd_drug_cannabinoids": "no",
+      "hd_drug_cannabinoids_note": "",
+      "hd_drug_amphetamine": "no",
+      "hd_drug_amphetamine_note": "",
+      "hd_drug_methamphetamine": "no",
+      "hd_drug_methamphetamine_note": "",
+      "hd_std": "no",
+      "hd_std_note": "",
+      "hd_congenital_disorder": "no",
+      "hd_congenital_disorder_note": "",
+      "hd_cancer": "no",
+      "hd_cancer_note": "",
+      "hd_epilepsy": "no",
+      "hd_epilepsy_note": "",
+      "hd_psychiatric_illness": "no",
+      "hd_psychiatric_illness_note": "",
+      "hd_other_illness": "no",
+      "hd_other_illness_note": ""
+    },
+    "emergency": {
+      "emergency_name": "Kamala Perera",
+      "emergency_relationship": "Mother",
+      "emergency_nationality": "Sri Lanka",
+      "emergency_td_no": "N2345678",
+      "emergency_address": "12 Temple Road, Colombo 07, Sri Lanka",
+      "emergency_phone": "+94 112345678",
+      "emergency_email": ""
+    },
+    "financial": {
+      "sponsor_source": "Self funded",
+      "sponsor_income": "Above RM 10,000",
+      "sponsor_name": "",
+      "sponsor_relationship": "",
+      "sponsor_nationality": "",
+      "sponsor_td_no": "",
+      "sponsor_occupation": "",
+      "sponsor_address": "",
+      "sponsor_phone": "",
+      "doc_bank_statement": "bank-statement.pdf"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+@if (footer(); as footer) {
+  <footer [id]="footer.id" class="relative overflow-hidden border-t-[3px] border-accent-500 bg-gradient-to-br from-brand-800 to-brand-900 text-white">
+    <span class="pointer-events-none absolute -top-24 right-[4%] h-96 w-96 rounded-full border-[56px] border-white/[0.04]" aria-hidden="true"></span>
+    <span class="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-accent-500/[0.06]" aria-hidden="true"></span>
+
+    <div class="page-shell relative grid gap-10 py-14 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12">
+      <div class="sm:col-span-3 lg:col-span-1">
+        <img src="images/logo/demo-white-logo.svg" [alt]="brand()" class="h-14 w-auto" />
+        <p class="mt-5 max-w-sm text-sm leading-6 whitespace-pre-line text-white/80">{{ footer.summary }}</p>
+        <ul class="mt-5 flex gap-3">
+          @for (social of footer.social; track social.network) {
+            <li>
+              <a
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-accent-500"
+                [attr.href]="social.href || null"
+                [attr.target]="social.href ? '_blank' : null"
+                rel="noopener"
+                [attr.aria-label]="social.label"
+                tabindex="0"
+                (click)="social.href || notAdded(social.label)"
+                (keydown.enter)="social.href || notAdded(social.label)"
+              >
+                <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
+                  @switch (social.network) {
+                    @case ('facebook') { <path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.400c0-3 1.800-4.700 4.500-4.700 1.300 0 2.700.2 2.700.2v3h-1.500c-1.500 0-2 .9-2 1.900V12h3.400l-.5 3.500h-2.900v8.400A12 12 0 0 0 24 12z" /> }
+                    @case ('x') { <path d="M18.900 2h3.600l-7.900 9 9.300 11h-7.300l-5.700-6.700L4.400 22H.8l8.400-9.600L.3 2h7.500l5.100 6.100zm-1.300 17.900h2L6.500 4H4.300z" /> }
+                    @case ('youtube') { <path d="M23.500 6.500a3 3 0 0 0-2.100-2.100C19.500 3.900 12 3.900 12 3.900s-7.500 0-9.400.5A3 3 0 0 0 .5 6.500C0 8.400 0 12 0 12s0 3.600.5 5.500a3 3 0 0 0 2.100 2.100c1.900.5 9.4.5 9.4.5s7.500 0 9.4-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-5.500.5-5.500s0-3.600-.5-5.500zM9.600 15.600V8.400L15.800 12z" /> }
+                  }
+                </svg>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      @for (column of footer.columns; track column.title) {
+        <div>
+          <h2 class="border-b border-white/15 pb-4 text-sm font-bold tracking-[0.14em] text-accent-500 uppercase">{{ column.title }}</h2>
+          <ul class="mt-4 space-y-3 text-sm text-white/85">
+            @for (link of column.links; track link.label) {
+              <li>
+                @if (link.href.startsWith('/')) {
+                  <a [routerLink]="link.href" class="transition hover:text-accent-500">{{ link.label }}</a>
+                } @else if (link.href) {
+                  <a [href]="link.href" class="transition hover:text-accent-500">{{ link.label }}</a>
+                } @else {
+                  <button type="button" class="text-left transition hover:text-accent-500" (click)="notAdded(link.label)">{{ link.label }}</button>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+
+    <div class="relative border-t border-white/10 bg-black/20">
+      <button
+        type="button"
+        class="absolute top-0 right-4 inline-flex -translate-y-1/2 items-center gap-2 rounded-full border border-white/30 bg-brand-900 px-5 py-2.5 text-sm font-semibold transition hover:border-accent-500 hover:bg-accent-500 sm:right-8"
+        (click)="toTop()"
+      >
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 15 6-6 6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        Back to top
+      </button>
+
+      <div class="page-shell text-xs leading-5 text-white/70">
+        <p class="border-b border-white/10 pt-7 pb-3">{{ footer.notice }}</p>
+        <div class="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p>{{ footer.legal }}</p>
+          <ul class="flex flex-wrap gap-x-5 gap-y-2">
+            @for (link of footer.legalLinks ?? []; track link.href) {
+              <li><a [routerLink]="link.href" class="transition hover:text-accent-500">{{ link.label }}</a></li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <app-toast [message]="notice()" (dismissed)="notice.set('')" />
+}

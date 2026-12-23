@@ -1,0 +1,243 @@
+<app-page-banner title="Developer guidelines" />
+
+<section class="bg-[#f6f7fb] py-10 dark:bg-[#0b1020] lg:py-16">
+  <div class="page-shell">
+    <app-breadcrumbs class="mb-8" [items]="[{ label: 'Guidelines' }]" />
+
+    <div class="grid items-start gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12">
+      <nav aria-label="On this page" class="min-w-0 rounded-2xl border border-gray-200/80 bg-white p-3 shadow-theme-float lg:sticky lg:top-24 dark:border-white/15 dark:bg-gray-dark">
+        <p class="hidden px-3 pt-1 pb-2 text-xs font-semibold tracking-[0.14em] text-gray-500 uppercase lg:block dark:text-gray-400">On this page</p>
+        <ul class="flex flex-wrap gap-1 lg:flex-col">
+          @for (section of sections; track section.id) {
+            <li>
+              <a
+                [href]="'guidelines#' + section.id"
+                (click)="goTo($event, section.id)"
+                [attr.aria-current]="active() === section.id ? 'location' : null"
+                class="block rounded-lg px-3 py-2 text-sm font-medium"
+                [class]="active() === section.id ? 'bg-brand-50 text-brand-600 dark:bg-brand-500/20 dark:text-brand-200' : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/10'"
+                >{{ section.label }}</a
+              >
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="min-w-0 space-y-14 text-base leading-7 text-gray-700 dark:text-gray-300">
+        <!-- Introduction -->
+        <section id="introduction" class="scroll-mt-24" aria-labelledby="introduction-title">
+          <h2 id="introduction-title" class="mb-4 font-outfit text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Introduction to Demo</h2>
+          <p>
+            Demo is a sample university admission portal. It supports student applications to Malaysian
+            universities and institutions.
+          </p>
+          <p class="mt-3">
+            This Angular project modernises the existing Magento-based platform. It is currently a frontend demonstration:
+            sign-in calls Magento, and page content comes from static files.
+          </p>
+          <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+            @for (item of objectives; track item.title) {
+              <li class="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-theme-float dark:border-white/15 dark:bg-gray-dark">
+                <span class="mb-3 block h-1 w-10 rounded-full bg-gradient-to-r from-brand-500 to-accent-500" aria-hidden="true"></span>
+                <h3 class="font-semibold text-gray-900 dark:text-white">{{ item.title }}</h3>
+                <p class="mt-1 text-sm leading-6">{{ item.detail }}</p>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <!-- Architecture -->
+        <section id="architecture" class="scroll-mt-24" aria-labelledby="architecture-title">
+          <h2 id="architecture-title" class="mb-4 font-outfit text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Project architecture</h2>
+          <figure>
+            <ol class="flex flex-col items-stretch gap-2 xl:flex-row">
+              @for (node of architecture; track node.title; let last = $last) {
+                <li class="flex flex-col items-center gap-2 xl:flex-1 xl:flex-row">
+                  <div class="w-full self-stretch rounded-2xl border border-gray-200/80 bg-white p-5 shadow-theme-float xl:flex-1 dark:border-white/15 dark:bg-gray-dark">
+                    <span class="text-xs font-semibold tracking-wide text-brand-600 uppercase dark:text-brand-300">{{ node.tag }}</span>
+                    <h3 class="font-semibold text-gray-900 dark:text-white">{{ node.title }}</h3>
+                    <p class="mt-1 text-sm leading-6">{{ node.detail }}</p>
+                  </div>
+                  @if (!last) {
+                    <span class="rotate-90 text-2xl text-brand-500 xl:rotate-0" aria-hidden="true">→</span>
+                  }
+                </li>
+              }
+            </ol>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-gray-200/80 bg-white p-5 dark:border-white/15 dark:bg-gray-dark">
+                <h3 class="font-semibold text-gray-900 dark:text-white">Today</h3>
+                <p class="mt-1 text-sm leading-6">Angular → JSON files in <code>public/content</code> for page and dashboard data. Only sign-in reaches Magento.</p>
+              </div>
+              <div class="rounded-2xl border-2 border-dashed border-brand-200 bg-brand-25 p-5 dark:border-brand-500/40 dark:bg-brand-500/10">
+                <h3 class="font-semibold text-gray-900 dark:text-white">Planned</h3>
+                <p class="mt-1 text-sm leading-6">Angular → Magento APIs for institutions, courses, applications and user data.</p>
+              </div>
+            </div>
+            <figcaption class="mt-3 text-sm text-gray-500 dark:text-gray-400">How the Angular frontend relates to the Magento backend.</figcaption>
+          </figure>
+        </section>
+
+        <!-- Roles -->
+        <section id="roles" class="scroll-mt-24" aria-labelledby="roles-title">
+          <h2 id="roles-title" class="mb-4 font-outfit text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">User roles</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            @for (role of roles; track role.title) {
+              <article class="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-theme-float dark:border-white/15 dark:bg-gray-dark">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ role.title }}</h3>
+                <p class="text-sm">Lands on <code class="text-brand-600 dark:text-brand-300">{{ role.home }}</code></p>
+                <p class="mt-2 text-sm leading-6">{{ role.summary }}</p>
+                <ul class="mt-3 list-disc space-y-1 pl-5 text-sm leading-6">
+                  @for (feature of role.features; track feature) {
+                    <li>{{ feature }}</li>
+                  }
+                </ul>
+              </article>
+            }
+          </div>
+        </section>
+
+        <!-- Demo access -->
+        <section id="demo" class="scroll-mt-24" aria-labelledby="demo-title">
+          <h2 id="demo-title" class="mb-4 font-outfit text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Demo access</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            @for (account of accounts; track account.role) {
+              <article class="rounded-2xl border border-gray-200/80 bg-white p-5 shadow-theme-float dark:border-white/15 dark:bg-gray-dark">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ account.role }} account</h3>
+                <dl class="mt-3 text-sm leading-6">
+                  <dt class="text-gray-500 dark:text-gray-400">{{ account.label }}</dt>
+                  <dd class="font-semibold break-all text-gray-900 dark:text-white">{{ account.value }}</dd>
+                  <dt class="mt-2 text-gray-500 dark:text-gray-400">Password</dt>
+                  <dd>Provided separately by the project team</dd>
+                  <dt class="mt-2 text-gray-500 dark:text-gray-400">Opens</dt>
+                  <dd><code>{{ account.lands }}</code></dd>
+                </dl>
+              </article>
+            }
+          </div>
+          <p class="mt-4">Enter the username and password on the sign-in page. The account type returned by Magento opens the matching panel.</p>
+          <a routerLink="/signin" class="btn-gradient-brand mt-4 inline-flex rounded-lg px-5 py-3 text-sm font-semibold text-white">Go to sign in</a>
+        </section>
+
+        <!-- Authentication -->
+        <section id="authentication" class="scroll-mt-24" aria-labelledby="authentication-title">
+          <h2 id="authentication-title" class="mb-4 font-outfit text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Magento Headerless Authentication</h2>
+          <p>
+            Headerless means Magento (OpenMage) is used only as a backend. Angular draws the sign-in screen and calls an HTTP
+            endpoint; the Magento storefront login page, its <code>form_key</code> and its session cookie are not used.
+            It does not mean that requests are sent without HTTP headers.
+          </p>
+
+          <figure class="mt-6" aria-labelledby="auth-flow-title">
+            <figcaption id="auth-flow-title" class="mb-4 font-semibold text-gray-900 dark:text-white">Sign-in flow</figcaption>
+            <ol class="space-y-3">
+              @for (step of flow; track step.title; let index = $index) {
+                <li class="flex gap-4 rounded-2xl border border-gray-200/80 bg-white p-4 dark:border-white/15 dark:bg-gray-dark">
+                  <span class="btn-gradient-brand flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-semibold text-white" aria-hidden="true">{{ index + 1 }}</span>
+                  <div class="min-w-0">
+                    <span class="text-xs font-semibold tracking-wide text-brand-600 uppercase dark:text-brand-300">{{ step.actor }}</span>
+                    <h3 class="font-semibold text-gray-900 dark:text-white">{{ step.title }}</h3>
+                    <p class="text-sm leading-6 break-words">{{ step.detail }}</p>
+                  </div>
+                </li>
+              }
+            </ol>
+          </figure>
+
+          <h3 class="mt-6 font-semibold text-gray-900 dark:text-white">Sessions and roles</h3>
+          <ul class="mt-2 list-disc space-y-2 pl-6">
+            @for (item of session; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+
+          <div class="mt-6 rounded-2xl border border-accent-500/40 bg-accent-500/10 p-5">
+            <h3 class="font-semibold text-gray-900 dark:text-white">Current limitations</h3>
+            <ul class="mt-2 list-disc space-y-2 pl-5 text-sm leading-6">
+              @for (item of gaps; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        </section>
+
+        <!-- Static data -->
+        <section id="data" class="scroll-mt-24" aria-labelledby="data-title">
+          <h2 id="data-title" class="mb-4 font-outfit text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Static data and JSON files</h2>
+          <p>
+            Several pages use locally maintained JSON files for demonstration. These are temporary and will be replaced by
+            Magento APIs. Edits made on screen are not saved and are lost on refresh; saved courses are kept in the browser.
+          </p>
+          <ul class="mt-4 divide-y divide-gray-200 overflow-hidden rounded-2xl border border-gray-200/80 bg-white dark:divide-white/10 dark:border-white/15 dark:bg-gray-dark">
+            @for (set of datasets; track set.use) {
+              <li class="grid gap-1 p-4 text-sm leading-6 sm:grid-cols-2 sm:gap-4">
+                <code class="break-words">{{ set.files }}</code>
+                <span>{{ set.use }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <!-- Roadmap -->
+        <section id="roadmap" class="scroll-mt-24" aria-labelledby="roadmap-title">
+          <h2 id="roadmap-title" class="mb-4 font-outfit text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">API integration roadmap</h2>
+          <ol class="ml-4 border-l-2 border-brand-100 dark:border-brand-500/30">
+            @for (step of roadmap; track step.title; let index = $index) {
+              <li class="relative pb-6 pl-8 last:pb-0">
+                <span class="absolute top-0 -left-[17px] flex h-8 w-8 items-center justify-center rounded-full border-2 border-brand-500 bg-white text-sm font-semibold text-brand-600 dark:bg-gray-dark dark:text-brand-300" aria-hidden="true">{{ index + 1 }}</span>
+                <h3 class="font-semibold text-gray-900 dark:text-white">{{ step.title }}</h3>
+                <p class="text-sm leading-6">{{ step.detail }}</p>
+              </li>
+            }
+          </ol>
+        </section>
+
+        <!-- Development -->
+        <section id="development" class="scroll-mt-24" aria-labelledby="development-title">
+          <h2 id="development-title" class="mb-4 font-outfit text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">Development guidelines</h2>
+          <p>
+            Built with Angular 21, TypeScript and Tailwind CSS 4, with GSAP, Swiper, ApexCharts and FullCalendar. You need a
+            current Node.js LTS release and npm.
+          </p>
+
+          <div class="mt-4 grid gap-4 md:grid-cols-2">
+            <div class="rounded-2xl bg-gray-900 p-5 text-sm leading-6 text-gray-100 dark:bg-black/40">
+              <h3 class="mb-2 font-semibold text-white">Setup</h3>
+              <ul class="space-y-3">
+                @for (item of commands; track item.command) {
+                  <li>
+                    <code class="text-accent-500">{{ item.command }}</code>
+                    <span class="block text-gray-400">{{ item.use }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-gray-200/80 bg-white p-5 text-sm leading-6 dark:border-white/15 dark:bg-gray-dark">
+              <h3 class="mb-2 font-semibold text-gray-900 dark:text-white">Project structure</h3>
+              <dl class="space-y-2">
+                @for (folder of folders; track folder.path) {
+                  <div>
+                    <dt><code class="text-brand-600 dark:text-brand-300">{{ folder.path }}</code></dt>
+                    <dd>{{ folder.use }}</dd>
+                  </div>
+                }
+              </dl>
+            </div>
+          </div>
+
+          <p class="mt-4">
+            Local sign-in needs an OpenMage consumer key and secret in <code>.env.local</code>, which git ignores. See
+            <code>README.md</code> in the repository.
+          </p>
+
+          <h3 class="mt-6 font-semibold text-gray-900 dark:text-white">Conventions and API expectations</h3>
+          <ul class="mt-2 list-disc space-y-2 pl-6">
+            @for (item of conventions; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>

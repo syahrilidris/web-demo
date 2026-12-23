@@ -1,0 +1,94 @@
+<div class="space-y-5">
+  <ao-page-header heading="My Enquiries" subtitle="View and manage your enquiries." />
+
+  <ao-state [state]="store.state()" (retry)="store.load()">
+    <section aoReveal="1" class="ao-card grid h-[calc(100vh-230px)] min-h-[520px] overflow-hidden lg:grid-cols-[340px_1fr]">
+      <!-- Threads -->
+      <aside class="min-h-0 flex-col border-gray-100 lg:flex lg:border-r dark:border-white/10" [class]="pickedId() === null ? 'flex' : 'hidden'">
+        <div class="p-4">
+          <ao-search placeholder="Search university or programme" [value]="query()" (valueChange)="query.set($event)" />
+        </div>
+        <ul class="min-h-0 flex-1 overflow-y-auto">
+          @for (thread of filtered(); track thread.id; let i = $index) {
+            <li [aoReveal]="i">
+              <button
+                type="button"
+                class="flex w-full cursor-pointer gap-3 border-l-4 px-4 py-3.5 text-left transition-colors"
+                [class]="current()?.id === thread.id ? 'border-brand-500 bg-brand-50/70 dark:bg-brand-500/10' : 'border-transparent hover:bg-gray-50 dark:hover:bg-white/5'"
+                (click)="open(thread)"
+              >
+                <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-700">{{ initials(thread.student) }}</span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-center justify-between gap-2">
+                    <span class="truncate text-sm font-semibold text-gray-900 dark:text-white">{{ thread.student }}</span>
+                    <span class="shrink-0 text-xs text-gray-400">{{ lastAt(thread) | date: 'd MMM' }}</span>
+                  </span>
+                  <span class="block truncate text-xs text-gray-500">{{ thread.course }}</span>
+                  <span class="mt-1 flex items-center justify-between gap-2">
+                    <span class="truncate text-sm text-gray-600 dark:text-gray-400">{{ last(thread) }}</span>
+                    @if (thread.unread) {
+                      <span class="flex size-5 shrink-0 items-center justify-center rounded-full bg-accent-500 text-[11px] font-bold text-white">{{ thread.unread }}</span>
+                    }
+                  </span>
+                </span>
+              </button>
+            </li>
+          } @empty {
+            <li class="px-4 py-10 text-center text-sm text-gray-500">No enquiries found.</li>
+          }
+        </ul>
+      </aside>
+
+      <!-- Conversation -->
+      <div class="min-h-0 min-w-0 flex-col lg:flex" [class]="pickedId() === null ? 'hidden' : 'flex'">
+        @if (current(); as thread) {
+          <header class="flex items-center gap-2 border-b border-gray-100 px-4 py-3.5 dark:border-white/10">
+            <button type="button" class="ao-btn-icon lg:hidden" aria-label="Back to enquiries" (click)="pickedId.set(null)"><ao-icon name="chevronLeft" /></button>
+            <div class="min-w-0">
+              <h2 class="truncate text-sm font-semibold text-gray-900 dark:text-white">{{ thread.course }}</h2>
+              <p class="truncate text-xs text-gray-500">{{ thread.student }} · {{ thread.institution }}</p>
+            </div>
+          </header>
+
+          <div #log class="min-h-0 flex-1 space-y-3 overflow-y-auto bg-gray-50/60 px-4 py-4 dark:bg-black/10">
+            @for (group of days(); track group.day) {
+              <p class="mx-auto w-fit rounded-full bg-white px-3 py-1 text-xs text-gray-500 shadow-theme-xs dark:bg-white/10 dark:text-gray-300">{{ group.day | date: 'd MMM yyyy' }}</p>
+              @for (message of group.messages; track message.sent_at) {
+                <div aoReveal class="flex items-end gap-2" [class.flex-row-reverse]="message.from === 'institute'">
+                  <span
+                    class="flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold"
+                    [class]="message.from === 'institute' ? 'bg-brand-500 text-white' : 'bg-gray-200 text-gray-700 dark:bg-white/10 dark:text-gray-200'"
+                  >{{ message.from === 'institute' ? 'AO' : initials(thread.student) }}</span>
+                  <div
+                    class="max-w-[75%] rounded-2xl px-4 py-2.5 text-sm"
+                    [class]="message.from === 'institute' ? 'rounded-br-md bg-brand-500 text-white' : 'rounded-bl-md bg-white text-gray-800 shadow-theme-xs dark:bg-white/10 dark:text-gray-100'"
+                  >
+                    <p class="whitespace-pre-line break-words">{{ message.text }}</p>
+                    <p class="mt-1 text-right text-[11px] opacity-70">{{ message.sent_at | date: 'HH:mm' }}{{ message.from === 'institute' ? ' · Sent ✓' : '' }}</p>
+                  </div>
+                </div>
+              }
+            }
+          </div>
+
+          <footer class="border-t border-gray-100 p-3 dark:border-white/10">
+            <div class="flex items-end gap-3">
+              <textarea
+                class="ao-input min-w-0 flex-1 resize-none py-2.5"
+                rows="1"
+                placeholder="Write your reply…"
+                aria-label="Write your reply"
+                [value]="draft()"
+                (input)="onDraft($event)"
+                (keydown.control.enter)="send(thread.id)"
+                (keydown.meta.enter)="send(thread.id)"
+              ></textarea>
+              <button type="button" class="ao-btn-primary" aria-label="Send reply" [disabled]="!draft().trim()" (click)="send(thread.id)"><ao-icon name="send" class="!size-4.5" /></button>
+            </div>
+            <p class="mt-1.5 text-xs text-gray-400">Ctrl+Enter to send</p>
+          </footer>
+        }
+      </div>
+    </section>
+  </ao-state>
+</div>
